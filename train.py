@@ -16,7 +16,7 @@ def main():
         epochs=300,
         patience=50,
         imgsz=640,
-        batch=16,
+        batch=128,
         device=-1,
         name=run_name,
         workers=8,
