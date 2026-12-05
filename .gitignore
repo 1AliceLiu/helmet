@@ -8,8 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
-data
+data/*
+!data/README.md
 runs
 
 *.pt
 *tar.gz
+*.jpg

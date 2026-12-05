@@ -1,0 +1,273 @@
+# helmet/data 数据集说明
+
+> 扫描日期：2026-11-18。本文统计的是**当前磁盘实际文件**：符号链接按目标文件读取，YOLO 框从 `labels/**/*.txt` 解析，`soft_hat` 从 labelme JSON 的 `shapes` 统计。
+>
+> `build_report.json` 是构建时的快照，部分目录后续有清理/改动，可能和当前磁盘不一致；以本文的“当前实际”为准。
+
+## 0. 一句话结论
+
+本目录包含：
+
+- **2 个硬帽基础集**：`helm`（原始 Kaggle 数据）和 `helm-data-aug`（重划分 + 对称颜色增强/平衡训练集）；
+- **1 个软帽原始源**：`soft_hat`（图片 + labelme JSON，不是 YOLO 标签）；
+- **3 个软帽微调集**：`helm-softhat-v2`（历史）、`helm-softhat-v4`（历史/当前磁盘有清理）、`helm-finetune-v6`（最新，当前推荐）；
+- `helm-finetune-v5` 只有构建脚本，没有落盘目录。
+
+当前新训练建议：硬帽基座用 `helm-data-aug`，软帽微调用 `helm-finetune-v6`；`helm-softhat-v2` 和当前 `helm-softhat-v4` 不建议作为新训练集。
+
+## 1. 速查表
+
+除 `soft_hat` 原始 JSON 外，已落盘的训练集都是 **2 类检测**：`0=head`、`1=helmet`。`head` 包含裸头和软帽；`helmet` 是硬质安全帽。
+
+| 目录 | 角色 | train 图 | val 图 | test 图 | train 框 head / helmet | 说明 |
+|---|---|---:|---:|---:|---:|---|
+| `helm` | 原始 Kaggle helmet/head | 15,887 | 4,641（`valid`） | 2,261 | 89,181 / 43,127 | 原图；`helm.yaml` 只列 train/valid |
+| `helm-data-aug` | `helm` 的 7:2:1 重划分 + 对称增强 | 29,379 | 4,558（`valid`） | 2,279 | 89,803 / 89,803 | train 1:1；valid/test 是纯原图 |
+| `soft_hat` | 软帽原始爬取 + labelme | 296（全部原图） | — | — | JSON：hat 446 / head 152 / helmet 28 | 不是 YOLO 标签；v4/v6 的软帽源 |
+| `helm-softhat-v2` | 旧软帽微调（历史） | 714 | 4,616 | — | 1,866 / 1,445 | 476 旧图 + 238 软帽；val 4,558 + 58 |
+| `helm-softhat-v4` | 旧软帽微调（历史） | 662 | 4,683 | — | 795 / 1,458 | 当前磁盘比 build_report 少；val 4,641 + 42 |
+| `helm-finetune-v6` | 最新软帽微调 | 1,102 | 4,683 | — | 1,491 / 2,002 | val 是 v4 val 的符号链接 |
+| `helm-finetune-v5` | 仅构建脚本 | — | — | — | — | 无 `data/helm-finetune-v5` 目录 |
+
+> 表中的 `val`/`test` 是 YAML 实际使用的 split；`helm` 的 test 目录存在，但 `helm.yaml` 没有列 test。v2/v4/v6 都没有 test split，只有 train/val。
+>
+> 另有 `hard-sample/`：从平台拉取的、人工标记为误报的 `no_helmet` 图片（2026-11-18，163 条），不是训练 split；详见 4.8。
+
+## 2. 类别、标签格式与目录约定
+
+### 2.1 类别
+
+```text
+0 = head    # 裸头 + 软帽（棒球帽、鸭舌帽、遮阳帽、贝雷帽等）
+1 = helmet  # 硬质安全帽 / 安全头盔
+```
+
+- 模型只有 2 类，**没有单独的 hat 类**。v4/v6 构建时把 `soft_hat` 的 `head` 和 `hat` 都映射到 `0`，`helmet` 映射到 `1`；这是为了让软帽被压回 `head`，避免把软帽判成 `helmet` 漏报违规。
+- `soft_hat` 原始 JSON 是 3 种标签：`head`、`hat`、`helmet`；这是标注源，不是模型输出类别。
+
+### 2.2 YOLO 标签
+
+本目录中已落盘的 `labels/**/*.txt` 都是 YOLO 检测格式，每行 5 列：
+
+```text
+<class_id> <cx> <cy> <w> <h>
+```
+
+其中 `cx/cy/w/h` 都是相对图像宽高的 0~1 归一化值。扫描结果：
+
+- 所有 split 的标签都是 5 列；
+- 没有空标签文件、没有坏行；
+- 图片与标签按同名 stem 一一对应；
+- 图片全部是 `.jpg`。
+
+### 2.3 符号链接
+
+v2/v4/v6 大量使用符号链接复用旧数据：
+
+- `helm-softhat-v2/train`：476 张旧图和标签指向 `helm-data-aug/{images,labels}/train`；`val` 的 4,558 张指向 `helm-data-aug/{images,labels}/valid`。
+- `helm-softhat-v4/val`：4,641 张指向 `helm/{images,labels}/valid`；42 张软帽验证图是本地文件。
+- `helm-finetune-v6/val`：整个 `images/val` 和 `labels/val` 指向 `helm-softhat-v4` 的 val。
+
+因此：
+
+- 用 `find labels/val -type f` 可能得到 0，这是正常的；要用 `find -L` 或 `Path.glob` 跟随链接；
+- 用 `du`/`rsync` 不带 `-L` 不会复制真实图片；
+- 不要单独删除或移动 `helm/valid`、`helm-data-aug/valid`、`helm-softhat-v4/val`，否则 v2/v4/v6 会出现悬空链接。
+
+## 3. 数据集关系
+
+```text
+helm（原始 22,789 张，2 类）
+ ├─ helm-data-aug（7:2:1 重划分 + 13,427 张 helmet 过采样 + 对称颜色增强）
+ │   ├─ helm-softhat-v2（旧图 476 + soft_hat 238；历史）
+ │   └─ helm-finetune-v6（helmet 回放 500 来自 helm-data-aug）
+ ├─ helm-softhat-v4（helm 回放 + soft_hat + 现场图；历史）
+ │   └─ helm-finetune-v6（bare head 200 来自 helm，val 复用 v4）
+ └─ soft_hat（296 张原始软帽图 + labelme JSON；v2/v4/v6 的软帽源）
+```
+
+v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`soft_hat`（软帽）和 hard samples；v4 的 helmet 回放来自 `helm`，不使用 `helm-data-aug` train。
+
+注意：`helm-data-aug` 不是 `helm` 的“同 split 增强版”，而是对原始 22,789 张图重新做 **7:2:1 划分**后再增强。两者的 valid/test 不是同一批图，指标不能直接横比。
+
+## 4. 各数据集详解
+
+### 4.1 `helm`：原始硬帽/头部数据集
+
+- 来源：Kaggle `yolo-helmethead`（见仓库根 `README.md` 的链接）。
+- 规模：22,789 张，全部原图。
+- Split：
+  - train：15,887 张，head 89,181 / helmet 43,127（约 2.07 : 1）
+  - valid：4,641 张，head 25,868 / helmet 12,404（约 2.09 : 1）
+  - test：2,261 张，head 13,217 / helmet 6,751（约 1.96 : 1）
+- YAML：`data/helm/helm.yaml` 只声明 train/valid；test 目录存在但未写入 YAML。
+- 尺寸：宽 107~7,360、高 112~4,912，宽/高中位约 500/415，包含大量密集小头。
+- 用途：原始基线 `yolo26s_helm_20260804_0844`（640）和早期 `yolo26n_helm_20260807_0659`（960）使用。
+- 主要问题：类别不平衡 2:1 + 原图颜色单一，旧模型容易学成“亮色=helmet、深色=head”的颜色捷径。
+
+### 4.2 `helm-data-aug`：平衡 + 对称颜色增强训练集
+
+- 来源：`helm` 的 22,789 张原图，重新按 7:2:1 划分：
+  - 基础 train 15,952 张（纯原图）
+  - valid 4,558 张（纯原图）
+  - test 2,279 张（纯原图）
+- 训练集增强：新增 **13,427 张 helmet 过采样副本**，总 train 变为 **29,379 张**；然后对全部 train 图做对称颜色/灰度策略：
+  - 50% 纯灰度
+  - 30% 局部头顶椭圆羽化变色/压暗
+  - 10% 全图变色
+  - 10% 原图
+- 结果：train 框数严格 **head : helmet = 89,803 : 89,803（1:1）**；valid/test 保持原始比例，且 **100% 纯原图、无增强**：
+  - valid：head 26,742 / helmet 12,107
+  - test：head 11,721 / helmet 5,950
+- 文件命名：train 中 `helm_XXXXXX.jpg` 是基础图/其增强版本，`helm_XXXXXX_augN_ID.jpg` 是过采样副本；桶信息不体现在文件名中，valid/test 只有纯原图。
+- YAML：`data/helm-data-aug/helm.yaml`，包含 train/valid/test。
+- 用途：`yolo26n_helm_20261028_0112`、`yolo26s_helm_20261029_0656`（硬帽主模型）使用。
+- 注意：`helm-data-aug` 的 valid/test 与 `helm` 的 valid/test 是不同划分；不要拿两个集合的 mAP 直接比较。
+
+### 4.3 `soft_hat`：软帽原始数据（labelme）
+
+- 规模：296 张 `.jpg` + 296 个同名 `.json`（labelme 格式），另有 `manifest.jsonl`。
+- 标注：共 626 个 shape：
+  - `hat` 446
+  - `head` 152
+  - `helmet` 28
+- `manifest.jsonl`：421 行爬取元数据（`file`、`kw`、`src`），不是训练标签。
+- 图片尺寸：宽 326~3,883，高 390~2,713；中位约 924×1,200，整体比 `helm` 的监控小头大很多。
+- 去重/切分：`sense*` 连拍每组只保留前 2 张，去重后 209 张；v4 按来源分组 8:2 切分为 **167 张 train 底图 / 42 张 val**。v6 复用同一套 167/42。
+- 当前目录没有 `labels/` 或 `_review/`；`utils/label_soft_hat.py` 可以生成 3 类 YOLO 标签/复核图，但 v4/v6 构建脚本直接读 JSON。
+- 用途：v2/v4/v6 的软帽来源；v4/v6 将其中的 `hat`/`head` 映射为 class 0，`helmet` 映射为 class 1。
+- 注意：原始 JSON 中有 28 个 `helmet` 框，构建时会保留为 class 1（背景中的真实安全帽）；如果只想让软帽图只含软帽，需要单独复核这些框。
+
+### 4.4 `helm-softhat-v2`：第一版软帽微调集（历史）
+
+- 规模：train 714 张 / val 4,616 张。
+- 组成：
+  - train：476 张旧图（符号链接到 `helm-data-aug/train`）+ 238 张软帽图（本地文件）
+  - val：4,558 张旧图（符号链接到 `helm-data-aug/valid`）+ 58 张软帽图
+- 框数：
+  - train：head 1,866 / helmet 1,445
+  - val：head 26,833 / helmet 12,112
+- 软帽原始标签统计（构建报告）：`hat` 377、`helmet` 23、`head` 130；最终标签按 2 类映射。
+- 构建脚本：当前仓库没有保留 v2 的构建脚本（历史产物）。
+- 用途：早期软帽微调（v2/v3 阶段），不是当前推荐训练集。
+- 注意：val 用的是 `helm-data-aug/valid`，不是 v4/v6 的 `helm/valid`；和 v4/v6 指标不可直接横比。
+
+### 4.5 `helm-softhat-v4`：软帽微调集（历史；当前磁盘有清理）
+
+- YAML：`data/helm-softhat-v4/helm.yaml`，train/val。
+- 构建脚本：`utils/build_soft_hat_finetune_v4.py`；`build_report.json` 是 2026-11-04 的快照。
+- 当前实际磁盘统计（2026-11-18）：
+  - train：**662 张**，head 795 / helmet 1,458
+  - val：**4,683 张**（4,641 张 `helm/valid` 符号链接 + 42 张软帽本地图），head 25,943 / helmet 12,409
+- 当前 train 组成（按文件名前缀）：
+  - `softv4_*`：287 张（软帽变体）
+  - `helmv4_helm_*`：290 张（helm 回放）
+  - `helmv4_site_*`：50 张（现场图增强）
+  - `site_*`：35 张（现场原图）
+  - 现场图历史来源：`temp/cam2669_live/traindata`（cam1385/1912/1942/2666/2667/2668/2669/2676；当前 `temp/` 已清空）
+- 与历史报告不一致：
+  - `build_report.json` 记录 `train_images=728`、head 1,004 / helmet 1,507；
+  - 实验总结记录“728 构建 + 41 直拷 = 769 张，head 1,004 / helmet 1,682”；
+  - 当前磁盘只有 662 张，说明 2026-11-06 之后有清理/改动。**当前目录不能精确复现 2026-11-04/05 的 v4 训练 run**；需要历史快照。
+- 用途：`yolo26s_helm_soft_hat_20261104_1506`、`20261104_1644`、`20261105_0925`。
+- 注意：v6 的 val 直接链接到本目录的 `images/val`、`labels/val`，不要删除本目录的 val。
+
+### 4.6 `helm-finetune-v6`：最新软帽微调集（当前推荐）
+
+- YAML：`data/helm-finetune-v6/helm.yaml`，train/val；val 是 `helm-softhat-v4` val 的符号链接。
+- 构建脚本：`utils/build_522_finetune_v6.py`；`build_report.json` 与当前磁盘一致。
+- 当前实际：
+  - train：**1,102 张**，head 1,491 / helmet 2,002
+  - val：**4,683 张**（与 v4 相同，head 25,943 / helmet 12,409）
+- 训练集来源：
+  - `helmet_*`：500 张（`helm-data-aug` 回放，纯安全帽/混合场景）
+  - `bare_*`：200 张（`helm` 裸头）
+  - `hat_*`：341 张（`soft_hat` 软帽，167 张底图 × 2 + 7 个额外副本）
+  - hard samples：61 张（文件名是现场时间戳，`manifest.csv` 中 `source=hard`，来自 `yolo-hard-samples-20261106_154949.zip`；该 zip 当前不在仓库中，61 张已落盘在 train）
+- 桶分布：original 313、gray 312、full 208、local 208、real 61。
+- `manifest.csv`：1,102 行，记录 `image/source/scene/bucket/head/helmet/.../review_status`；`review_status` 中 500 条 `accepted_high_confidence`、61 条 `user_provided_hard_sample`，其余为空。
+- `ambiguous/`：26 个待复核候选（`review.csv` + `images/` 符号链接）和 2 张 contact sheet（`contact_001.jpg`、`contact_002.jpg`）。
+- 目标比例：名义 `helmet : bare_head : hat = 5:2:2`；实际语义框为 helmet 2,002 / bare 751 / hat 740，模型 class 框为 head 1,491 / helmet 2,002（约 1:1.34）。hard samples 是后加的，实际比例不再严格等于 5:2:2。
+- 用途：`yolo26s_helm_soft_hat_20261107_1606`（最新软帽模型）。
+- 注意：val 不是独立副本，而是链接到 v4；v4 val 一变，v6 的验证集就变。
+
+### 4.7 `helm-finetune-v5`：只有构建脚本
+
+- `utils/build_balanced_finetune_v5.py` 存在，输出目录应为 `data/helm-finetune-v5`，但当前磁盘没有该目录。
+- v5 的目标是 bare head : soft_hat : helmet = 930 : 930 : 930 框；v6 在其基础上重构，当前以 v6 为准。
+
+### 4.8 `hard-sample`：平台标记的 no_helmet 误报
+
+- 来源：VideoInspector 平台告警页（`https://iot.mediumvis.com:8090/protal/ai-alarm/view`）中人工标记为**误报**的 `no_helmet` 告警。脚本通过同一平台 API 拉取：`alarmType=no_helmet&falseAlarm=1`。
+- 数量：**163 条**，163 个唯一 `framePath`；23 路摄像头；时间范围 **2026-11-05 17:25:24 ~ 2026-11-18 16:53:37**；全部为 1920×1080。
+- 目录结构：
+  - `raw/`：163 张平台原始证据图，保留红框和红色 `no_helmet` 标签；
+  - `images/`：163 张去掉红色 OSD 的整帧图，不画绿框；
+  - `manifest.csv`：每条告警一行，含 `id/cameraId/eventTime/topConfidence/framePath/falseAlarmTime/falseAlarmRemark/bboxes/detectionsJson/raw_file/clean_file/clean_status`；
+  - `alarms.json`：平台 API 原始记录；
+  - `failures.json`：下载失败列表（当前为空）。
+- 统计：155 条单人框，8 条双人框；`topConfidence`（no_helmet 置信度）0.502~0.860，中位 0.651。
+- 注意：
+  - 这些是**平台人工标记的误报**，不是逐张重新核验的 GT；
+  - `images/` 的 OSD 擦除是启发式（只擦红色框/标签附近红像素），训练前仍需人工确认；
+  - 没有 YOLO 标签；`bboxes` 只是平台 person 框，不能直接当训练标签；
+  - 外部 portal 可能需要登录/网络访问；默认脚本使用内部 API，可用 `--base-url` 覆盖。
+- 复现：`.venv/bin/python utils/fetch_false_no_helmet.py`。如果走外部 portal：
+  `.venv/bin/python utils/fetch_false_no_helmet.py --base-url https://iot.mediumvis.com:8090/protal/ai-alarm --insecure`（可能需要登录/网络可达）。
+
+### 4.9 其他文件
+
+- `build_report.json`：各数据集构建时的统计快照；v4 已与当前磁盘不一致，v6 与当前一致。
+- `helm-finetune-v6/manifest.csv`：v6 的逐图来源/桶/框数/复核状态清单，不是 YOLO 训练标签。
+- `soft_hat/manifest.jsonl`：`soft_hat` 的爬取元数据，不是标注。
+- `labels/*.cache`：Ultralytics 生成的标签缓存，可删除后重建；不要把它当标注源。
+- `helm-finetune-v6/ambiguous/contact_*.jpg`：人工复核用拼图，不是训练图。
+
+## 5. 训练 run 与数据集的对应关系
+
+| run | data | imgsz | 说明 |
+|---|---|---:|---|
+| `yolo26s_helm_20260804_0844` | `helm` | 640 | 原始基线 |
+| `yolo26n_helm_20260807_0659` | `helm` | 960 | 早期 n 模型 |
+| `yolo26n_helm_20261028_0112` | `helm-data-aug` | 960 | 阶段一：1:1 + 增强 |
+| `yolo26s_helm_20261029_0656` | `helm-data-aug` | 960 | 硬帽主模型（对称去色） |
+| `yolo26s_helm_soft_hat_20261104_1506` | `helm-softhat-v4` | 960 | 软帽微调（早期） |
+| `yolo26s_helm_soft_hat_20261104_1644` | `helm-softhat-v4` | 960 | 软帽微调（早期） |
+| `yolo26s_helm_soft_hat_20261105_0925` | `helm-softhat-v4` | 960 | 软帽微调（并入现场图） |
+| `yolo26s_helm_soft_hat_20261107_1606` | `helm-finetune-v6` | 960 | 最新软帽微调 |
+
+详细实验结论见 `runs/detect/安全帽检测模型改进思路与实验总结.md`。
+
+## 6. 选择建议
+
+- **新硬帽基座/从头训练**：用 `helm-data-aug`。它的 train 已做 1:1 平衡和对称颜色增强，valid/test 是纯原图。
+- **新软帽微调**：用 `helm-finetune-v6`。它是最新构建、来源和桶分布最完整的软帽集。
+- **只做旧 run 复现**：`helm-softhat-v4` 需要历史快照；当前磁盘 662 张不等于训练时的 728/769 张。
+- **不要用于新训练**：`helm-softhat-v2`（历史中间集）。
+- **软帽源数据**：`soft_hat` 的 JSON 是标注源；不要直接把它当 YOLO 数据集训练，先用构建脚本映射类别和切分。
+- **不要混用验证集**：v2 的 val 是 `helm-data-aug/valid` + 58 软帽；v4/v6 的 val 是 `helm/valid` + 42 软帽。两套 val 的图不同，mAP 不能直接横比。
+- **hard-sample 不是现成训练集**：它是平台标记的误报原图/去 OSD 图，没有 YOLO 标签；用于误报分析和困难样本筛选，训练前需要人工标注。
+
+## 7. 已知差异与注意事项
+
+1. `helm` 与 `helm-data-aug` 是不同 split：前者 15,887/4,641/2,261，后者 15,952/4,558/2,279（基础原图），不能把 valid/test 当成同一批数据。
+2. `helm-data-aug` 的 train 框是 1:1，但 valid/test 仍是约 2:1；训练平衡不等于验证分布平衡。
+3. `helm-softhat-v4` 当前磁盘 662 张，`build_report.json` 写 728 张，实验总结写 769 张；当前目录已被清理，复现旧 run 需要历史快照。
+4. `helm-finetune-v6` 的 val 是 v4 val 的符号链接；v6 自己没有独立 val 副本。
+5. `soft_hat` 原始 JSON 是 3 类（head/hat/helmet），模型是 2 类；`hat` 映射到 `head` 是刻意行为。
+6. v6 的 hard samples 是 5:2:2 构建后追加的，实际 class 框比约 1:1.34（head:helmet），不是名义 5:2:2。
+7. `helm` 的 YAML 没有 test；`helm-data-aug` 的 YAML 有 test；v2/v4/v6 只有 train/val。
+8. 统计时要用 `find -L` / `Path.glob` 跟随符号链接；直接用 `find -type f` 会低估 v2/v4/v6 的 val 数量。
+9. `labels/*.cache` 是 Ultralytics 缓存，不是数据；删除后会自动重建。
+10. `soft_hat/manifest.jsonl` 是爬取来源清单，不是标注文件；标注在 296 个同名 JSON 里。
+11. `hard-sample/` 是平台人工标记的 `no_helmet` 误报，不是逐张复核的 GT；`images/` 的 OSD 擦除是启发式，且没有 YOLO 标签，不能直接当训练集。
+
+## 8. 统计口径
+
+- 扫描时间：2026-11-18。
+- 图片：按扩展名 `.jpg/.jpeg/.png/.bmp/.webp` 统计；本目录实际全部为 `.jpg`。
+- 标签：读取 `labels/<split>/*.txt`，按第一列类别计数；所有标签为 5 列 YOLO 格式。
+- 符号链接：按目标文件读取并统计；`helm-finetune-v6/images/val`、`labels/val` 等目录链接已跟随。
+- `soft_hat`：按同名 labelme JSON 的 `shapes[].label` 统计，不读取不存在的 YOLO `labels/`。
+- `hard-sample`：按平台 `alarmType=no_helmet&falseAlarm=1` 拉取；163 条，`raw/` 和 `images/` 各 163 张；统计来自 `manifest.csv`。
+- 尺寸：用 OpenCV 读取图片宽高；表中只给范围/中位数，不是训练时的 letterbox 尺寸。
