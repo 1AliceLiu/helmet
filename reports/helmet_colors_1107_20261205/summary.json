@@ -1,0 +1,370 @@
+{
+  "original_train": {
+    "dataset": "helm",
+    "split": "train",
+    "label_files": 15887,
+    "images_with_helmet": 11995,
+    "class_boxes": {
+      "1": 43127,
+      "0": 89181
+    },
+    "helmet_boxes": 43127,
+    "tiny_boxes": 281,
+    "colors": {
+      "red": 10245,
+      "yellow": 6414,
+      "mixed": 4970,
+      "brown": 2692,
+      "blue": 5262,
+      "black": 424,
+      "orange": 3808,
+      "pink": 666,
+      "white": 6805,
+      "gray": 1047,
+      "green": 223,
+      "cyan": 545,
+      "purple": 26
+    },
+    "online_counts": {},
+    "online_draws_per_box": 0,
+    "online_halves": [
+      {},
+      {}
+    ],
+    "sensitivity": {
+      "150": {
+        "red": 10493,
+        "yellow": 6635,
+        "mixed": 4835,
+        "blue": 5261,
+        "black": 437,
+        "orange": 4479,
+        "brown": 1666,
+        "pink": 664,
+        "white": 6810,
+        "gray": 1052,
+        "green": 223,
+        "cyan": 546,
+        "purple": 26
+      },
+      "190": {
+        "red": 9952,
+        "yellow": 6006,
+        "mixed": 5109,
+        "brown": 4073,
+        "blue": 5257,
+        "black": 417,
+        "orange": 3008,
+        "pink": 668,
+        "white": 6797,
+        "gray": 1045,
+        "green": 224,
+        "cyan": 545,
+        "purple": 26
+      }
+    },
+    "hsv_gains": [
+      0,
+      0,
+      0
+    ],
+    "label_sha256": "d151d259657988d3007312618637b66634334309ca205943ac167626cfd5f47c"
+  },
+  "base_train": {
+    "dataset": "helm-data-aug",
+    "split": "train",
+    "label_files": 29379,
+    "images_with_helmet": 25422,
+    "class_boxes": {
+      "1": 89803,
+      "0": 89803
+    },
+    "helmet_boxes": 89803,
+    "tiny_boxes": 594,
+    "colors": {
+      "green": 5793,
+      "brown": 1802,
+      "gray": 35046,
+      "blue": 3452,
+      "red": 3077,
+      "white": 19545,
+      "purple": 2372,
+      "black": 2648,
+      "pink": 2159,
+      "orange": 1067,
+      "mixed": 10079,
+      "yellow": 1664,
+      "cyan": 1099
+    },
+    "online_counts": {
+      "green": 166775,
+      "brown": 61264,
+      "mixed": 293503,
+      "gray": 1224581,
+      "black": 113446,
+      "blue": 100855,
+      "white": 580421,
+      "red": 89284,
+      "orange": 30808,
+      "purple": 68517,
+      "pink": 63294,
+      "yellow": 42859,
+      "cyan": 38089
+    },
+    "online_draws_per_box": 32,
+    "online_halves": [
+      {
+        "green": 83469,
+        "brown": 30535,
+        "mixed": 146436,
+        "gray": 613834,
+        "black": 56567,
+        "blue": 50366,
+        "white": 288993,
+        "red": 44807,
+        "orange": 15444,
+        "purple": 34381,
+        "pink": 31639,
+        "yellow": 21419,
+        "cyan": 18958
+      },
+      {
+        "green": 83306,
+        "brown": 30729,
+        "mixed": 147067,
+        "gray": 610747,
+        "black": 56879,
+        "blue": 50489,
+        "white": 291428,
+        "red": 44477,
+        "orange": 15364,
+        "purple": 34136,
+        "pink": 31655,
+        "yellow": 21440,
+        "cyan": 19131
+      }
+    ],
+    "sensitivity": {
+      "150": {
+        "green": 5790,
+        "brown": 1371,
+        "gray": 35057,
+        "blue": 3451,
+        "red": 3200,
+        "white": 19539,
+        "purple": 2373,
+        "black": 2653,
+        "pink": 2152,
+        "orange": 1282,
+        "mixed": 10104,
+        "yellow": 1731,
+        "cyan": 1100
+      },
+      "190": {
+        "green": 5794,
+        "brown": 2262,
+        "gray": 35042,
+        "blue": 3450,
+        "white": 19556,
+        "purple": 2371,
+        "black": 2645,
+        "pink": 2163,
+        "mixed": 10078,
+        "yellow": 1538,
+        "red": 2963,
+        "cyan": 1099,
+        "orange": 842
+      }
+    },
+    "hsv_gains": [
+      0.015,
+      0.7,
+      0.4
+    ],
+    "label_sha256": "394ea131996e1c21978e27aad33c7537f152dede567f60cabb4bc4ee6cb90da1"
+  },
+  "finetune_train": {
+    "dataset": "helm-finetune-v6",
+    "split": "train",
+    "label_files": 1102,
+    "images_with_helmet": 579,
+    "class_boxes": {
+      "1": 2002,
+      "0": 1491
+    },
+    "helmet_boxes": 2002,
+    "tiny_boxes": 6,
+    "colors": {
+      "brown": 58,
+      "mixed": 318,
+      "orange": 42,
+      "yellow": 56,
+      "cyan": 35,
+      "white": 421,
+      "blue": 70,
+      "gray": 526,
+      "pink": 94,
+      "red": 88,
+      "black": 39,
+      "green": 179,
+      "purple": 76
+    },
+    "online_counts": {
+      "brown": 2185,
+      "gray": 20863,
+      "orange": 1172,
+      "mixed": 8380,
+      "yellow": 1425,
+      "black": 1854,
+      "white": 12080,
+      "cyan": 1184,
+      "blue": 2115,
+      "pink": 2744,
+      "red": 2689,
+      "green": 5266,
+      "purple": 2107
+    },
+    "online_draws_per_box": 32,
+    "online_halves": [
+      {
+        "brown": 1079,
+        "gray": 10713,
+        "orange": 603,
+        "yellow": 713,
+        "mixed": 4188,
+        "black": 903,
+        "white": 5880,
+        "cyan": 572,
+        "blue": 1051,
+        "pink": 1384,
+        "red": 1316,
+        "green": 2591,
+        "purple": 1039
+      },
+      {
+        "brown": 1106,
+        "gray": 10150,
+        "mixed": 4192,
+        "yellow": 712,
+        "orange": 569,
+        "black": 951,
+        "white": 6200,
+        "cyan": 612,
+        "blue": 1064,
+        "pink": 1360,
+        "red": 1373,
+        "green": 2675,
+        "purple": 1068
+      }
+    ],
+    "sensitivity": {
+      "150": {
+        "brown": 43,
+        "mixed": 316,
+        "orange": 47,
+        "yellow": 60,
+        "cyan": 35,
+        "white": 421,
+        "blue": 70,
+        "gray": 525,
+        "pink": 94,
+        "red": 96,
+        "black": 39,
+        "green": 180,
+        "purple": 76
+      },
+      "190": {
+        "brown": 84,
+        "mixed": 316,
+        "orange": 33,
+        "yellow": 51,
+        "cyan": 35,
+        "white": 421,
+        "blue": 70,
+        "gray": 525,
+        "pink": 94,
+        "red": 80,
+        "black": 39,
+        "green": 179,
+        "purple": 75
+      }
+    },
+    "hsv_gains": [
+      0.015,
+      0.7,
+      0.4
+    ],
+    "label_sha256": "f6a982223f88f3a429a051ac1a1e8c9ec61f196d53b40d86061cc2df6fe15130"
+  },
+  "finetune_val": {
+    "dataset": "helm-finetune-v6",
+    "split": "val",
+    "label_files": 4683,
+    "images_with_helmet": 3446,
+    "class_boxes": {
+      "1": 12409,
+      "0": 25943
+    },
+    "helmet_boxes": 12409,
+    "tiny_boxes": 93,
+    "colors": {
+      "red": 2960,
+      "mixed": 1467,
+      "brown": 733,
+      "white": 2012,
+      "yellow": 1972,
+      "orange": 997,
+      "pink": 179,
+      "blue": 1442,
+      "cyan": 148,
+      "gray": 307,
+      "black": 117,
+      "green": 59,
+      "purple": 16
+    },
+    "online_counts": {},
+    "online_draws_per_box": 0,
+    "online_halves": [
+      {},
+      {}
+    ],
+    "sensitivity": {
+      "150": {
+        "red": 3023,
+        "mixed": 1425,
+        "brown": 437,
+        "white": 2016,
+        "yellow": 2043,
+        "orange": 1192,
+        "pink": 178,
+        "blue": 1443,
+        "cyan": 149,
+        "gray": 307,
+        "black": 120,
+        "green": 60,
+        "purple": 16
+      },
+      "190": {
+        "red": 2889,
+        "mixed": 1465,
+        "brown": 1131,
+        "white": 2010,
+        "yellow": 1880,
+        "orange": 773,
+        "pink": 181,
+        "blue": 1440,
+        "cyan": 148,
+        "gray": 304,
+        "black": 113,
+        "green": 59,
+        "purple": 16
+      }
+    },
+    "hsv_gains": [
+      0,
+      0,
+      0
+    ],
+    "label_sha256": "5c121def9cb36050d5612f86a4f7f96bc8ad4a5f36204f975c907b43a6a3e03b"
+  }
+}

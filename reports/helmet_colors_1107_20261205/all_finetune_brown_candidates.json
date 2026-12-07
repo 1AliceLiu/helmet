@@ -1,0 +1,524 @@
+[
+  {
+    "id": 1,
+    "image": "20261106T155045_933948_0800_cam880_f635.jpg",
+    "line": 1,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T155045_933948_0800_cam880_f635",
+    "strict": false
+  },
+  {
+    "id": 2,
+    "image": "20261106T161748_720510_0800_cam720_f7680.jpg",
+    "line": 1,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T161748_720510_0800_cam720_f7680",
+    "strict": false
+  },
+  {
+    "id": 3,
+    "image": "20261106T162851_597524_0800_cam1825_f17510.jpg",
+    "line": 1,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T162851_597524_0800_cam1825_f17510",
+    "strict": false
+  },
+  {
+    "id": 4,
+    "image": "20261106T162851_597524_0800_cam1825_f17510.jpg",
+    "line": 2,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T162851_597524_0800_cam1825_f17510",
+    "strict": true
+  },
+  {
+    "id": 5,
+    "image": "20261106T163718_001329_0800_cam1912_f15776.jpg",
+    "line": 2,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T163718_001329_0800_cam1912_f15776",
+    "strict": false
+  },
+  {
+    "id": 6,
+    "image": "20261106T164107_132451_0800_cam2741_f35232.jpg",
+    "line": 2,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T164107_132451_0800_cam2741_f35232",
+    "strict": false
+  },
+  {
+    "id": 7,
+    "image": "20261106T164423_336687_0800_cam2628_f38931.jpg",
+    "line": 1,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T164423_336687_0800_cam2628_f38931",
+    "strict": false
+  },
+  {
+    "id": 8,
+    "image": "20261106T164446_050397_0800_cam2628_f39215.jpg",
+    "line": 3,
+    "source": "hard",
+    "bucket": "real",
+    "scene": "20261106T164446_050397_0800_cam2628_f39215",
+    "strict": false
+  },
+  {
+    "id": 9,
+    "image": "helmet_helm_000228_original.jpg",
+    "line": 11,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_000228",
+    "strict": false
+  },
+  {
+    "id": 10,
+    "image": "helmet_helm_000252_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_000252",
+    "strict": false
+  },
+  {
+    "id": 11,
+    "image": "helmet_helm_000314_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_000314",
+    "strict": false
+  },
+  {
+    "id": 12,
+    "image": "helmet_helm_000362_full.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000362",
+    "strict": true
+  },
+  {
+    "id": 13,
+    "image": "helmet_helm_000362_full.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000362",
+    "strict": false
+  },
+  {
+    "id": 14,
+    "image": "helmet_helm_000362_full.jpg",
+    "line": 3,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000362",
+    "strict": true
+  },
+  {
+    "id": 15,
+    "image": "helmet_helm_000362_full.jpg",
+    "line": 4,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000362",
+    "strict": true
+  },
+  {
+    "id": 16,
+    "image": "helmet_helm_000380_local.jpg",
+    "line": 8,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_000380",
+    "strict": false
+  },
+  {
+    "id": 17,
+    "image": "helmet_helm_000389_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_000389",
+    "strict": false
+  },
+  {
+    "id": 18,
+    "image": "helmet_helm_000448_full.jpg",
+    "line": 9,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000448",
+    "strict": true
+  },
+  {
+    "id": 19,
+    "image": "helmet_helm_000967_full.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_000967",
+    "strict": true
+  },
+  {
+    "id": 20,
+    "image": "helmet_helm_001009_original.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001009",
+    "strict": false
+  },
+  {
+    "id": 21,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 45,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 22,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 60,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 23,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 66,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": true
+  },
+  {
+    "id": 24,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 74,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 25,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 85,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 26,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 96,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 27,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 121,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 28,
+    "image": "helmet_helm_001327_original.jpg",
+    "line": 123,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_001327",
+    "strict": false
+  },
+  {
+    "id": 29,
+    "image": "helmet_helm_002215_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_002215",
+    "strict": false
+  },
+  {
+    "id": 30,
+    "image": "helmet_helm_002222_original.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_002222",
+    "strict": false
+  },
+  {
+    "id": 31,
+    "image": "helmet_helm_007762_original.jpg",
+    "line": 11,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_007762",
+    "strict": false
+  },
+  {
+    "id": 32,
+    "image": "helmet_helm_007762_original.jpg",
+    "line": 12,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_007762",
+    "strict": false
+  },
+  {
+    "id": 33,
+    "image": "helmet_helm_007893_local.jpg",
+    "line": 4,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_007893",
+    "strict": false
+  },
+  {
+    "id": 34,
+    "image": "helmet_helm_007923_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_007923",
+    "strict": false
+  },
+  {
+    "id": 35,
+    "image": "helmet_helm_008159_full.jpg",
+    "line": 3,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_008159",
+    "strict": false
+  },
+  {
+    "id": 36,
+    "image": "helmet_helm_008222_original.jpg",
+    "line": 13,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_008222",
+    "strict": false
+  },
+  {
+    "id": 37,
+    "image": "helmet_helm_008460_full.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_008460",
+    "strict": true
+  },
+  {
+    "id": 38,
+    "image": "helmet_helm_008565_original.jpg",
+    "line": 6,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_008565",
+    "strict": false
+  },
+  {
+    "id": 39,
+    "image": "helmet_helm_008727_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_008727",
+    "strict": true
+  },
+  {
+    "id": 40,
+    "image": "helmet_helm_008924_full.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "full",
+    "scene": "helm_008924",
+    "strict": false
+  },
+  {
+    "id": 41,
+    "image": "helmet_helm_009047_original.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_009047",
+    "strict": false
+  },
+  {
+    "id": 42,
+    "image": "helmet_helm_009274_original.jpg",
+    "line": 3,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_009274",
+    "strict": false
+  },
+  {
+    "id": 43,
+    "image": "helmet_helm_009310_original.jpg",
+    "line": 3,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_009310",
+    "strict": false
+  },
+  {
+    "id": 44,
+    "image": "helmet_helm_009323_original.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "original",
+    "scene": "helm_009323",
+    "strict": false
+  },
+  {
+    "id": 45,
+    "image": "helmet_helm_009607_local.jpg",
+    "line": 6,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_009607",
+    "strict": false
+  },
+  {
+    "id": 46,
+    "image": "helmet_helm_009922_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_009922",
+    "strict": true
+  },
+  {
+    "id": 47,
+    "image": "helmet_helm_009922_local.jpg",
+    "line": 5,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_009922",
+    "strict": false
+  },
+  {
+    "id": 48,
+    "image": "helmet_helm_010985_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_010985",
+    "strict": false
+  },
+  {
+    "id": 49,
+    "image": "helmet_helm_010997_local.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_010997",
+    "strict": false
+  },
+  {
+    "id": 50,
+    "image": "helmet_helm_011357_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_011357",
+    "strict": true
+  },
+  {
+    "id": 51,
+    "image": "helmet_helm_011667_local.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_011667",
+    "strict": false
+  },
+  {
+    "id": 52,
+    "image": "helmet_helm_011795_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_011795",
+    "strict": true
+  },
+  {
+    "id": 53,
+    "image": "helmet_helm_013911_local.jpg",
+    "line": 2,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_013911",
+    "strict": true
+  },
+  {
+    "id": 54,
+    "image": "helmet_helm_014420_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_014420",
+    "strict": false
+  },
+  {
+    "id": 55,
+    "image": "helmet_helm_017148_local.jpg",
+    "line": 3,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_017148",
+    "strict": false
+  },
+  {
+    "id": 56,
+    "image": "helmet_helm_017148_local.jpg",
+    "line": 4,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_017148",
+    "strict": true
+  },
+  {
+    "id": 57,
+    "image": "helmet_helm_017269_local.jpg",
+    "line": 1,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_017269",
+    "strict": false
+  },
+  {
+    "id": 58,
+    "image": "helmet_helm_018833_local.jpg",
+    "line": 8,
+    "source": "helmet",
+    "bucket": "local",
+    "scene": "helm_018833",
+    "strict": true
+  }
+]

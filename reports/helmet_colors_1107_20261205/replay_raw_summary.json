@@ -1,0 +1,35 @@
+{
+  "replayed_raw_colors": {
+    "red": 422,
+    "pink": 25,
+    "mixed": 213,
+    "yellow": 380,
+    "brown": 94,
+    "white": 245,
+    "orange": 277,
+    "gray": 30,
+    "blue": 96,
+    "black": 6,
+    "cyan": 5,
+    "green": 3
+  },
+  "unique_scene_count": 364,
+  "unique_raw_colors": {
+    "red": 281,
+    "pink": 18,
+    "mixed": 146,
+    "yellow": 244,
+    "brown": 65,
+    "white": 169,
+    "orange": 170,
+    "gray": 22,
+    "blue": 72,
+    "black": 6,
+    "cyan": 5,
+    "green": 3
+  },
+  "original_bucket_comparison": {
+    "original_total": 150,
+    "original_mae_gt_5": 38
+  }
+}

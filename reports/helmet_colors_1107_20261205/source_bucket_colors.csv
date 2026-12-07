@@ -1,0 +1,10 @@
+source,bucket,helmet_boxes,black,gray,white,brown,red,orange,yellow,green,cyan,blue,purple,pink,mixed
+hard,real,152,1,7,33,8,3,19,7,1,5,8,0,21,39
+hat,full,8,0,1,0,0,0,0,0,2,0,0,4,0,1
+hat,gray,12,0,10,0,0,0,0,0,0,0,0,0,0,2
+hat,local,11,1,1,0,0,0,0,0,1,0,0,0,0,8
+hat,original,23,1,2,0,0,5,0,0,0,0,10,0,0,5
+helmet,full,256,5,51,40,9,13,6,7,35,9,10,19,19,33
+helmet,gray,587,3,294,236,0,0,0,0,0,0,0,0,0,54
+helmet,local,346,13,83,31,16,9,1,1,50,10,14,20,20,78
+helmet,original,607,15,77,81,25,58,16,41,90,11,28,33,34,98
