@@ -1,6 +1,6 @@
 # helmet/data 数据集说明
 
-> 扫描日期：2026-11-18。本文统计的是**当前磁盘实际文件**：符号链接按目标文件读取，YOLO 框从 `labels/**/*.txt` 解析，`soft_hat` 从 labelme JSON 的 `shapes` 统计。
+> 扫描日期：2026-11-18；`total_final_dataset-20261221` 于 2026-12-21 解压并按其随包 `README.md` 补充。本文统计的是**当前磁盘实际文件**：符号链接按目标文件读取，YOLO 框从 `labels/**/*.txt` 解析，`soft_hat` 从 labelme JSON 的 `shapes` 统计。
 >
 > `build_report.json` 是构建时的快照，部分目录后续有清理/改动，可能和当前磁盘不一致；以本文的“当前实际”为准。
 
@@ -11,6 +11,7 @@
 - **2 个硬帽基础集**：`helm`（原始 Kaggle 数据）和 `helm-data-aug`（重划分 + 对称颜色增强/平衡训练集）；
 - **1 个软帽原始源**：`soft_hat`（图片 + labelme JSON，不是 YOLO 标签）；
 - **3 个软帽微调集**：`helm-softhat-v2`（历史）、`helm-softhat-v4`（历史/当前磁盘有清理）、`helm-finetune-v6`（最新，当前推荐）；
+- **1 个三批合并检测集**：`total_final_dataset-20261221`（未划分，1196 张图 / 1193 份标签 / 4012 框，含已知缺标图片和 JPX 图片）；
 - `helm-finetune-v5` 只有构建脚本，没有落盘目录。
 
 当前新训练建议：硬帽基座用 `helm-data-aug`，软帽微调用 `helm-finetune-v6`；`helm-softhat-v2` 和当前 `helm-softhat-v4` 不建议作为新训练集。
@@ -27,6 +28,7 @@
 | `helm-softhat-v2` | 旧软帽微调（历史） | 714 | 4,616 | — | 1,866 / 1,445 | 476 旧图 + 238 软帽；val 4,558 + 58 |
 | `helm-softhat-v4` | 旧软帽微调（历史） | 662 | 4,683 | — | 795 / 1,458 | 当前磁盘比 build_report 少；val 4,641 + 42 |
 | `helm-finetune-v6` | 最新软帽微调 | 1,102 | 4,683 | — | 1,491 / 2,002 | val 是 v4 val 的符号链接 |
+| `total_final_dataset-20261221` | 三批合并检测集（未划分） | — | — | — | 268 / 3,744（未划分） | 共 1,196 图 / 1,193 标签 / 4,012 框；源目录保持不变 |
 | `helm-finetune-v5` | 仅构建脚本 | — | — | — | — | 无 `data/helm-finetune-v5` 目录 |
 
 > 表中的 `val`/`test` 是 YAML 实际使用的 split；`helm` 的 test 目录存在，但 `helm.yaml` 没有列 test。v2/v4/v6 都没有 test split，只有 train/val。
@@ -58,7 +60,7 @@
 - 所有 split 的标签都是 5 列；
 - 没有空标签文件、没有坏行；
 - 图片与标签按同名 stem 一一对应；
-- 图片全部是 `.jpg`。
+- 上面带 split 的数据集图片全部是 `.jpg`；`total_final_dataset-20261221` 保留源格式，含 `.jpg`、`.jpeg`、`.png`，以及 3 张 `.jpx`（见 4.9）。
 
 ### 2.3 符号链接
 
@@ -215,7 +217,44 @@ v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`so
 - 复现：`.venv/bin/python utils/fetch_false_no_helmet.py`。如果走外部 portal：
   `.venv/bin/python utils/fetch_false_no_helmet.py --base-url https://iot.mediumvis.com:8090/protal/ai-alarm --insecure`（可能需要登录/网络可达）。
 
-### 4.9 其他文件
+### 4.9 `total_final_dataset-20261221`：三批合并检测集（未划分）
+
+- 来源：`data/total_final_dataset-20261221.zip` 解压；由三个批次复制合并，源图片、源标签和原目录保持不变，无同名冲突，没有生成图片、空标签或重新标注。
+- 批次明细（随包 `README.md`）：
+
+| 原批次 | 图片数 | 标签 TXT 数 | 框数 |
+|---|---:|---:|---:|
+| `Internet_data/images` + `Internet_data/labels` | 339 | 336 | 693 |
+| `Internet_data/batch_20261215_dark` | 70 | 70 | 275 |
+| `Internet_data/batch_20261207_800` | 787 | 787 | 3,044 |
+| 合计 | 1,196 | 1,193 | 4,012 |
+
+- 标签：2 类 YOLO 检测，`0=head`、`1=helmet`；共 head 268 框、helmet 3,744 框；全部为 5 列有效标签。
+- 目录内容：
+  - `images/`：1,196 张原图，保留原文件名和格式（实测 `.jpg` 416、`.jpeg` 12、`.png` 765、`.jpx` 3）；
+  - `labels/`：1,193 份同名 YOLO TXT；
+  - `classes.txt`：类别顺序（`head`、`helmet`），位于数据集根目录，不混入 `labels/`；
+  - `labeled_images.txt`：1,193 张有标签图片的相对路径（每行 `./images/文件名`），未做 train/val 划分；
+  - `merge_manifest.csv`：1,196 行逐图源路径、目标路径、图片/标签 SHA-256 和框数；
+  - `merge_summary.json`、`audit_report.json`：数量/批次统计、缺标与 JPX 清单、只读审计结果。
+- 完整性核验：复制图片和 TXT 均与来源核对 SHA-256；标签检查了类别编号、5 列、有限数值、归一化范围和框边界。`dataset_audit.py --classes 2` 审计 1,193 张受支持格式图片，无解码失败、无效框或重复框；工具统计 4,009 框，加上未扫描的 3 张 JPX 对应的 3 框，合计 4,012 框。3 个 `unmatched_txt` 对应 3 张 JPX 图片，不是标签丢失。
+- 已知缺标图片（保留图片但不生成空 TXT，**不能当作已确认的负样本**）：
+
+```text
+images/pexels_10383595.jpg
+images/pexels_17064905.jpg
+images/pexels_4754261.jpg
+```
+
+- 3 张 `.jpx` 图片也按原格式复制并各有对应 TXT：`images/sellen10_p14_134.jpx`、`images/sellen10_p25_207.jpx`、`images/sellen10_p28_228.jpx`。
+- 用途/注意：
+  - 未划分 train/val/test，不能直接作为训练/验证 split；训练前应按来源分组切分，相同工地、活动或拍摄系列保持在同一组；
+  - 第一批仍含候选框和主目标粗框，合并不等于完成全图精标；训练前应补标或排除 3 张缺标图片，并检查漏标；
+  - 训练前须确认加载器支持 `.jpx`，必要时另转 PNG/JPG（此次未转码）；
+  - 原 800 批次历史清单缺失的 13 张图片不在此次合并中；
+  - 当前没有训练 run 使用本数据集。
+
+### 4.10 其他文件
 
 - `build_report.json`：各数据集构建时的统计快照；v4 已与当前磁盘不一致，v6 与当前一致。
 - `helm-finetune-v6/manifest.csv`：v6 的逐图来源/桶/框数/复核状态清单，不是 YOLO 训练标签。
@@ -247,6 +286,7 @@ v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`so
 - **软帽源数据**：`soft_hat` 的 JSON 是标注源；不要直接把它当 YOLO 数据集训练，先用构建脚本映射类别和切分。
 - **不要混用验证集**：v2 的 val 是 `helm-data-aug/valid` + 58 软帽；v4/v6 的 val 是 `helm/valid` + 42 软帽。两套 val 的图不同，mAP 不能直接横比。
 - **hard-sample 不是现成训练集**：它是平台标记的误报原图/去 OSD 图，没有 YOLO 标签；用于误报分析和困难样本筛选，训练前需要人工标注。
+- **合并集不能直接训练**：`total_final_dataset-20261221` 未做 train/val 划分，且含 3 张缺标图片和 3 张 `.jpx`；训练前需按来源分组切分、补标或排除缺标图片、确认/转换 JPX，并检查第一批粗框与漏标。
 
 ## 7. 已知差异与注意事项
 
@@ -261,11 +301,12 @@ v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`so
 9. `labels/*.cache` 是 Ultralytics 缓存，不是数据；删除后会自动重建。
 10. `soft_hat/manifest.jsonl` 是爬取来源清单，不是标注文件；标注在 296 个同名 JSON 里。
 11. `hard-sample/` 是平台人工标记的 `no_helmet` 误报，不是逐张复核的 GT；`images/` 的 OSD 擦除是启发式，且没有 YOLO 标签，不能直接当训练集。
+12. `total_final_dataset-20261221` 是未划分的三批合并集（1,196 图 / 1,193 标签 / 4,012 框）；3 张缺标图片没有空 TXT，也不是已确认负样本；另有 3 张 `.jpx` 未被 `dataset_audit.py` 扫描，需要确认加载器支持或转码。
 
 ## 8. 统计口径
 
-- 扫描时间：2026-11-18。
-- 图片：按扩展名 `.jpg/.jpeg/.png/.bmp/.webp` 统计；本目录实际全部为 `.jpg`。
+- 扫描时间：2026-11-18；`total_final_dataset-20261221` 为 2026-12-21 解压后的统计，数字来自随包 `README.md`、`merge_summary.json`、`merge_manifest.csv` 与 `audit_report.json`（并核对磁盘文件数）。
+- 图片：按扩展名 `.jpg/.jpeg/.png/.bmp/.webp` 统计；带 split 的数据集实际全部为 `.jpg`，合并集保留源格式并含 3 张 `.jpx`。
 - 标签：读取 `labels/<split>/*.txt`，按第一列类别计数；所有标签为 5 列 YOLO 格式。
 - 符号链接：按目标文件读取并统计；`helm-finetune-v6/images/val`、`labels/val` 等目录链接已跟随。
 - `soft_hat`：按同名 labelme JSON 的 `shapes[].label` 统计，不读取不存在的 YOLO `labels/`。
