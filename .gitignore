@@ -15,4 +15,4 @@ runs
 *.pt
 *tar.gz
 *.jpg
-.gitignore
+Internet_data
