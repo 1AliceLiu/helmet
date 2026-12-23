@@ -1,0 +1,2 @@
+RUN_NAME=yolo26s_helm_finetune_B_lr3e5_20261223_0842 start=2026-12-23 08:42:55 HKT lr0=3e-5 lrf=0.01 epochs=100 patience=15
+end=2026-12-23 09:00:16 HKT rc=0

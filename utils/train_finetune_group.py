@@ -34,6 +34,9 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", choices=["B", "C"], required=True)
     ap.add_argument("--epochs", type=int, default=100)
+    ap.add_argument("--lr0", type=float, default=0.0001)
+    ap.add_argument("--lrf", type=float, default=0.01)
+    ap.add_argument("--patience", type=int, default=15)
     ap.add_argument("--name", default=None)
     ap.add_argument("--self-check", action="store_true")
     return ap.parse_args(argv)
@@ -80,10 +83,10 @@ def main():
     model.train(
         data=str(DATA[args.group]),
         optimizer="AdamW",
-        lr0=0.0001,
-        lrf=0.01,
+        lr0=args.lr0,
+        lrf=args.lrf,
         epochs=args.epochs,
-        patience=15,
+        patience=args.patience,
         freeze=10,
         batch=32,
         imgsz=960,

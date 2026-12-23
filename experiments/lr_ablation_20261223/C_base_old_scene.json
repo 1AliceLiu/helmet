@@ -1,0 +1,50 @@
+{
+  "model": "runs/detect/yolo26s_helm_finetune_C_20261222_1610/weights/best.pt",
+  "model_sha256": "b41b9e847a6bf45180a0bb898459c35c602f386aaddae8c596217f27fb92ae64",
+  "eval_params": {
+    "imgsz": 960,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "agnostic_nms": false,
+    "device": "2"
+  },
+  "detection_conf_for_subset_metrics": 0.35,
+  "match_iou": 0.5,
+  "old_scene_mAP50": 0.96635,
+  "old_scene_mAP50_95": 0.59667,
+  "old_scene_per_class": {
+    "head": {
+      "AP50": 0.95858,
+      "AP50_95": 0.53937
+    },
+    "helmet": {
+      "AP50": 0.97412,
+      "AP50_95": 0.65397
+    }
+  },
+  "helmet_recall": {
+    "matched": 11249,
+    "total": 12404,
+    "recall": 0.90688
+  },
+  "bare_head_recall": {
+    "matched": 23275,
+    "total": 25868,
+    "recall": 0.89976
+  },
+  "soft_hat": {
+    "soft_hat_gt_boxes": 55,
+    "hat_pred_head": 49,
+    "hat_pred_helmet": 2,
+    "hat_miss": 4,
+    "soft_hat_as_helmet_rate": 0.03636,
+    "soft_hat_recall_as_nonhelmet": 0.89091
+  },
+  "counts": {
+    "v6_val_images": 4683,
+    "v6_non_soft_images": 4641,
+    "v6_soft_images": 42
+  }
+}

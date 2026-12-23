@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "report": "reports/finetune_20261223_final_report.md",
+  "protocol": "experiments/final_eval_20261223/protocol.md",
+  "metrics": {
+    "A": {
+      "new_scene_mAP50": 0.42229,
+      "new_scene_mAP50_95": 0.13771,
+      "old_scene_mAP50": 0.97244,
+      "old_scene_mAP50_95": 0.63847,
+      "helmet_recall": 0.90068,
+      "bare_head_recall": 0.90366,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "dark_miss_rate": 0.79897,
+      "field_false_alarm_rate": 0.47853,
+      "field_missed_alarm_rate": null
+    },
+    "B": {
+      "new_scene_mAP50": 0.26108,
+      "new_scene_mAP50_95": 0.07109,
+      "old_scene_mAP50": 0.94646,
+      "old_scene_mAP50_95": 0.5269,
+      "helmet_recall": 0.82195,
+      "bare_head_recall": 0.7461,
+      "soft_hat_as_helmet_rate": 0.10909,
+      "dark_miss_rate": 0.95361,
+      "field_false_alarm_rate": 0.0,
+      "field_missed_alarm_rate": null
+    },
+    "C": {
+      "new_scene_mAP50": 0.33807,
+      "new_scene_mAP50_95": 0.10693,
+      "old_scene_mAP50": 0.96635,
+      "old_scene_mAP50_95": 0.59667,
+      "helmet_recall": 0.84099,
+      "bare_head_recall": 0.89976,
+      "soft_hat_as_helmet_rate": 0.03636,
+      "dark_miss_rate": 0.92268,
+      "field_false_alarm_rate": 0.04294,
+      "field_missed_alarm_rate": null
+    }
+  }
+}

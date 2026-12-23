@@ -1,0 +1,72 @@
+{
+  "run_id": "yolo26s_helm_finetune_C_lr3e5_20261223_0900",
+  "experiment_id": "20261222-085142-finetune-plan-run-007",
+  "group": "C",
+  "ablation": "lr0=3e-5",
+  "date": "2026-12-23",
+  "model": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt",
+  "data": "/home/pzq/projects/helmet/data/helm_finetune_dataset-20261221/C/data.yaml",
+  "run_dir": "runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900",
+  "weights": {
+    "best": "runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900/weights/best.pt",
+    "last": "runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900/weights/last.pt",
+    "best_sha256": "e490f138837bb16ddfd6ea160106c34824908f8955daf56af0977e23988bb653",
+    "last_sha256": "a4e5c7fa33cd54f27c6cbb2df4d54d488bb370c27e8d3de4ef02ad36a01c360d"
+  },
+  "epochs_completed": 50,
+  "best_epoch": 35,
+  "early_stopped": true,
+  "configured_epochs": 53,
+  "best_val": {
+    "metrics/precision(B)": 0.8535,
+    "metrics/recall(B)": 0.85284,
+    "metrics/mAP50(B)": 0.89212,
+    "metrics/mAP50-95(B)": 0.57792
+  },
+  "last_val": {
+    "metrics/precision(B)": 0.85344,
+    "metrics/recall(B)": 0.85074,
+    "metrics/mAP50(B)": 0.89114,
+    "metrics/mAP50-95(B)": 0.57725
+  },
+  "optimizer_steps_total": 1288,
+  "optimizer_steps_at_best_epoch": 905,
+  "dataloader_batches_per_epoch": 51,
+  "accumulate": 2,
+  "old_scene_eval": {
+    "old_scene_mAP50": 0.96718,
+    "old_scene_mAP50_95": 0.6003,
+    "old_scene_per_class": {
+      "head": {
+        "AP50": 0.95812,
+        "AP50_95": 0.54095
+      },
+      "helmet": {
+        "AP50": 0.97624,
+        "AP50_95": 0.65966
+      }
+    },
+    "helmet_recall": {
+      "matched": 11270,
+      "total": 12404,
+      "recall": 0.90858
+    },
+    "bare_head_recall": {
+      "matched": 23189,
+      "total": 25868,
+      "recall": 0.89644
+    },
+    "soft_hat": {
+      "soft_hat_gt_boxes": 55,
+      "hat_pred_head": 47,
+      "hat_pred_helmet": 1,
+      "hat_miss": 7,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "soft_hat_recall_as_nonhelmet": 0.85455
+    }
+  },
+  "log": "logs/2026-12-23/20261222-085142-finetune-plan-train-C-lr3e5-001.log",
+  "old_scene_eval_json": "experiments/lr_ablation_20261223/C_lr3e5_old_scene.json",
+  "results_csv": "runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900/results.csv",
+  "status": "lr_ablation_completed_old_scene_evaluated_test_not_evaluated"
+}

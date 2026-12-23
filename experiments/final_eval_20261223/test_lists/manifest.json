@@ -1,0 +1,40 @@
+{
+  "prepared_date": "2026-12-23",
+  "timezone": "Asia/Hong_Kong",
+  "purpose": "20261222 微调实验 A/B/C 当前重划分数据后的最终独立测试口径",
+  "eval_params": {
+    "imgsz": 960,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "agnostic_nms": false,
+    "device": "2"
+  },
+  "detection_conf_for_subset_metrics": 0.35,
+  "match_iou": 0.5,
+  "alarm_logic": {
+    "violation_label": "head",
+    "head_conf": 0.5,
+    "compliant_label": "helmet",
+    "compliant_conf": 0.5,
+    "compliant_cover": 0.5
+  },
+  "dark_definition": "common_test mean RGB luminance < 0.30 (fixed before A/B/C evaluation)",
+  "counts": {
+    "common_test_images": 449,
+    "common_test_boxes_head": 871,
+    "common_test_boxes_helmet": 1199,
+    "dark_test_images": 47,
+    "dark_test_boxes_head": 84,
+    "dark_test_boxes_helmet": 110
+  },
+  "list_sha256": {
+    "common_test.csv": "e53d0ce9bcf24aab268631acf35ae89bdb9a31d4ac9dd92a4ef3c6da25af5483",
+    "dark_test.csv": "e9f618bf5f4dd1c2948621cef45881f59396f687e5f862ee61782352d58f8eeb",
+    "field_false_alarm.csv": "1b36156db2729c4e5fa2a81a71c088abeb2cf923de55362d8ab43f7db5538655",
+    "field_video_reference.json": "f88389d6fcebc69992024cabe03da0f610ad3e94d81fc0eedd627d665f1f97e2",
+    "v6_val_non_soft.csv": "4b39b03af19e91a46bf2fa163a477cd8172d087f83870367a7e7d46fe7df5d07",
+    "v6_val_soft.csv": "8ba9e9a0ef873ae62dd8bf33f803dc10dd80769cfe49727f7bbd169f2e416cba"
+  }
+}
