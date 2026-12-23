@@ -1,0 +1,97 @@
+{
+  "run_id": "yolo26s_helm_finetune_C_20261222_1112",
+  "experiment_id": "20261222-085142-finetune-plan-run-003",
+  "group": "C",
+  "date": "2026-12-22",
+  "model": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt",
+  "data": "/home/pzq/projects/helmet/data/helm-finetune-v7/split_dataset_C.yaml",
+  "run_dir": "runs/detect/yolo26s_helm_finetune_C_20261222_1112",
+  "weights": {
+    "best": "runs/detect/yolo26s_helm_finetune_C_20261222_1112/weights/best.pt",
+    "last": "runs/detect/yolo26s_helm_finetune_C_20261222_1112/weights/last.pt",
+    "best_sha256": "5480b8da16e8aa2281583d2aaa536e9149dd7dbd9bf61f2721c101904f194037",
+    "last_sha256": "99f9b933456cf5c8e771fe3698b55feef02567db5a0b0b46e68ee405c9f973a8"
+  },
+  "epochs_completed": 33,
+  "best_epoch": 18,
+  "early_stopped": true,
+  "patience": 15,
+  "best_val": {
+    "metrics/precision(B)": 0.87745,
+    "metrics/recall(B)": 0.89624,
+    "metrics/mAP50(B)": 0.92255,
+    "metrics/mAP50-95(B)": 0.58098
+  },
+  "last_val": {
+    "metrics/precision(B)": 0.87337,
+    "metrics/recall(B)": 0.9034,
+    "metrics/mAP50(B)": 0.92492,
+    "metrics/mAP50-95(B)": 0.56997
+  },
+  "optimizer_steps_total": 1390,
+  "optimizer_steps_at_best_epoch": 768,
+  "dataloader_batches_per_epoch": 83,
+  "accumulate": 2,
+  "configured_epochs": 36,
+  "step_alignment": {
+    "configured_epochs_B": 100,
+    "configured_epochs_C": 36,
+    "formula": "epochs_C = round(epochs_B * steps_per_epoch_B / steps_per_epoch_C) = round(100 * 15 / 42) = 36",
+    "b_dataloader_batches_per_epoch": 30,
+    "b_accumulate": 2,
+    "b_steady_optimizer_steps_per_epoch": 15,
+    "c_dataloader_batches_per_epoch": 83,
+    "c_accumulate": 2,
+    "c_steady_optimizer_steps_per_epoch_nominal": 42,
+    "c_actual_steps_per_epoch_pattern": "warmup epoch1=62，之后 41/42 交替（DataLoader 83 batches, accumulate 2）",
+    "planned_optimizer_steps_at_configured_epochs": {
+      "B": 1500,
+      "C": 1512,
+      "diff_C_minus_B": 12,
+      "diff_percent": 0.8
+    },
+    "actual_epochs_completed": {
+      "B": 25,
+      "C": 33
+    },
+    "actual_optimizer_steps_total": {
+      "B": 382,
+      "C": 1390,
+      "diff_C_minus_B": 1008
+    },
+    "optimizer_steps_at_best_epoch": {
+      "B": 157,
+      "C": 768
+    },
+    "early_stop_note": "配置口径的总步数已对齐（B 100×15=1500，C 36×42≈1512，差 0.8%）；两组均按方案 patience=15 早停，实际步数 B=382（25 epochs，best epoch 10）而 C=1390（33 epochs，best epoch 18），早停导致实际步数不一致，按方案第 4 节在此记录；是否按相同实际步数口径补跑待第 7 步评估后决定。"
+  },
+  "device": "2",
+  "device_note": "与 B 组一致使用 device=[2]（GPU1 占用约 32GB；方案允许调整并要求 B/C 保持一致）",
+  "log": "logs/2026-12-22/20261222-085142-finetune-plan-train-C-001.log",
+  "results_csv": "runs/detect/yolo26s_helm_finetune_C_20261222_1112/results.csv",
+  "args_yaml": "runs/detect/yolo26s_helm_finetune_C_20261222_1112/args.yaml",
+  "status": "evaluated_on_fixed_independent_test",
+  "notes": [
+    "未在独立 test 上评估 C（留待第 7 步统一评估）",
+    "配置步数已对齐（1500 vs 1512，+0.8%）；早停导致实际步数 B=382 / C=1390，已记录差异",
+    "cache=True 按方案保留；与 B 相同的全部超参数与设备 GPU2",
+    "已按固定独立测试口径完成第7步统一评估；现场漏报警率为 null（缺固定完整真值事件集）"
+  ],
+  "evaluation": {
+    "eval_json": "experiments/20261222-085142-finetune-plan-run-003/eval_C.json",
+    "eval_log": "logs/2026-12-22/20261222-085142-finetune-plan-eval-C-001.log",
+    "protocol": "experiments/20261222-085142-finetune-plan-run-001/protocol.md",
+    "metrics": {
+      "new_scene_mAP50": 0.83801,
+      "new_scene_mAP50_95": 0.44648,
+      "old_scene_mAP50": 0.95577,
+      "old_scene_mAP50_95": 0.58301,
+      "helmet_recall": 0.87295,
+      "bare_head_recall": 0.8652,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "dark_miss_rate": 0.18519,
+      "field_false_alarm_rate": 0.09816,
+      "field_missed_alarm_rate": null
+    }
+  }
+}

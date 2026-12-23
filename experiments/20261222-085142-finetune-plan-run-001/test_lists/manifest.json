@@ -1,0 +1,50 @@
+{
+  "prepared_date": "2026-12-22",
+  "timezone": "Asia/Hong_Kong",
+  "purpose": "20261222 微调对比实验 A/B/C 固定独立测试清单与评测口径",
+  "eval_params": {
+    "imgsz": 960,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "agnostic_nms": false,
+    "device": "2"
+  },
+  "detection_conf_for_subset_metrics": 0.35,
+  "match_iou": 0.5,
+  "alarm_logic": {
+    "violation_label": "head",
+    "head_conf": 0.5,
+    "compliant_label": "helmet",
+    "compliant_conf": 0.5,
+    "compliant_cover": 0.5,
+    "person_box_source": "hard-sample manifest recorded person bboxes"
+  },
+  "counts": {
+    "new_test_images": 120,
+    "new_test_boxes_head": 27,
+    "new_test_boxes_helmet": 378,
+    "v6_val_non_soft_images": 4641,
+    "v6_val_non_soft_boxes_head": 25868,
+    "v6_val_non_soft_boxes_helmet": 12404,
+    "v6_val_soft_images": 42,
+    "v6_val_soft_boxes": {
+      "hat": 55,
+      "head": 20,
+      "helmet": 5
+    },
+    "dark_test_images": 8,
+    "dark_test_boxes": 27,
+    "field_false_alarm_frames": 163,
+    "field_false_alarm_persons": 171
+  },
+  "list_sha256": {
+    "dark_test.csv": "1d5929a3f014d6cc54906514688d49082cafac5d4c57024cd64113ae036e7dea",
+    "field_false_alarm.csv": "1b36156db2729c4e5fa2a81a71c088abeb2cf923de55362d8ab43f7db5538655",
+    "field_video_reference.json": "f88389d6fcebc69992024cabe03da0f610ad3e94d81fc0eedd627d665f1f97e2",
+    "new_test.csv": "977df27c6de050a3096b99a18e81b5d4fad4e258e3c7f3ca7cb1dc282293cab0",
+    "v6_val_non_soft.csv": "4b39b03af19e91a46bf2fa163a477cd8172d087f83870367a7e7d46fe7df5d07",
+    "v6_val_soft.csv": "8ba9e9a0ef873ae62dd8bf33f803dc10dd80769cfe49727f7bbd169f2e416cba"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": "yolo26s_helm_finetune_B_20261222_1027",
+  "experiment_id": "20261222-085142-finetune-plan-run-002",
+  "group": "B",
+  "date": "2026-12-22",
+  "model": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt",
+  "data": "/home/pzq/projects/helmet/data/helm_finetune_dataset-20261221/split_datasets_B.yaml",
+  "run_dir": "runs/detect/yolo26s_helm_finetune_B_20261222_1027",
+  "weights": {
+    "best": "runs/detect/yolo26s_helm_finetune_B_20261222_1027/weights/best.pt",
+    "last": "runs/detect/yolo26s_helm_finetune_B_20261222_1027/weights/last.pt",
+    "best_sha256": "f373a436a033277acfb6702095050ae3192a97c97ecdcd670f67f26df61c7ac1",
+    "last_sha256": "3892c48a3e945d05594a94ebb3f7673d66195af9a8b6cf7306a509ec1d4c9713"
+  },
+  "epochs_completed": 25,
+  "best_epoch": 10,
+  "early_stopped": true,
+  "best_val": {
+    "metrics/precision(B)": 0.90684,
+    "metrics/recall(B)": 0.88278,
+    "metrics/mAP50(B)": 0.93409,
+    "metrics/mAP50-95(B)": 0.59057
+  },
+  "last_val": {
+    "metrics/precision(B)": 0.85701,
+    "metrics/recall(B)": 0.90917,
+    "metrics/mAP50(B)": 0.92884,
+    "metrics/mAP50-95(B)": 0.58051
+  },
+  "optimizer_steps_total": 382,
+  "optimizer_steps_per_epoch_steady": 15,
+  "dataloader_batches_per_epoch": 30,
+  "accumulate": 2,
+  "configured_epochs": 100,
+  "patience": 15,
+  "device": "2",
+  "device_note": "由计划初值 [1,2] 调整为 [2]，因 GPU1 占用约 32GB；C 组保持一致",
+  "log": "logs/2026-12-22/20261222-085142-finetune-plan-train-B-001.log",
+  "results_csv": "runs/detect/yolo26s_helm_finetune_B_20261222_1027/results.csv",
+  "args_yaml": "runs/detect/yolo26s_helm_finetune_B_20261222_1027/args.yaml",
+  "status": "evaluated_on_fixed_independent_test",
+  "notes": [
+    "未在独立 test 上评估 B（留待第7步统一评估，避免测试集参与选择）",
+    "cache=True 触发 Ultralytics 非确定性提示；按方案保留 cache=True 并在记录标注",
+    "早停于 epoch 25（best epoch 10）；C 组 epochs 公式按配置 epochs_B=100 得 36，实际早停差异已记录，待第6步按方案处理",
+    "已按固定独立测试口径完成第7步统一评估；现场漏报警率为 null（缺固定完整真值事件集）"
+  ],
+  "evaluation": {
+    "eval_json": "experiments/20261222-085142-finetune-plan-run-002/eval_B.json",
+    "eval_log": "logs/2026-12-22/20261222-085142-finetune-plan-eval-B-001.log",
+    "protocol": "experiments/20261222-085142-finetune-plan-run-001/protocol.md",
+    "metrics": {
+      "new_scene_mAP50": 0.85048,
+      "new_scene_mAP50_95": 0.46501,
+      "old_scene_mAP50": 0.95787,
+      "old_scene_mAP50_95": 0.55319,
+      "helmet_recall": 0.89485,
+      "bare_head_recall": 0.71212,
+      "soft_hat_as_helmet_rate": 0.65455,
+      "dark_miss_rate": 0.14815,
+      "field_false_alarm_rate": 0.0,
+      "field_missed_alarm_rate": null
+    }
+  }
+}

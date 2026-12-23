@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Hong_Kong",
+  "report": "reports/finetune_20261222_final_report.md",
+  "metrics": {
+    "A": {
+      "new_scene_mAP50": 0.68151,
+      "new_scene_mAP50_95": 0.33194,
+      "old_scene_mAP50": 0.97244,
+      "old_scene_mAP50_95": 0.63847,
+      "helmet_recall": 0.95228,
+      "bare_head_recall": 0.90366,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "dark_miss_rate": 0.07407,
+      "field_false_alarm_rate": 0.47853,
+      "field_missed_alarm_rate": null
+    },
+    "B": {
+      "new_scene_mAP50": 0.85048,
+      "new_scene_mAP50_95": 0.46501,
+      "old_scene_mAP50": 0.95787,
+      "old_scene_mAP50_95": 0.55319,
+      "helmet_recall": 0.89485,
+      "bare_head_recall": 0.71212,
+      "soft_hat_as_helmet_rate": 0.65455,
+      "dark_miss_rate": 0.14815,
+      "field_false_alarm_rate": 0.0,
+      "field_missed_alarm_rate": null
+    },
+    "C": {
+      "new_scene_mAP50": 0.83801,
+      "new_scene_mAP50_95": 0.44648,
+      "old_scene_mAP50": 0.95577,
+      "old_scene_mAP50_95": 0.58301,
+      "helmet_recall": 0.87295,
+      "bare_head_recall": 0.8652,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "dark_miss_rate": 0.18519,
+      "field_false_alarm_rate": 0.09816,
+      "field_missed_alarm_rate": null
+    }
+  }
+}

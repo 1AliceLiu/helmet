@@ -1,0 +1,5 @@
+step1-3 self-check 2026-12-22 10:22:38 HKT
+self-check OK: {'train': 954, 'train_head': 214, 'train_helmet': 2973, 'val': 119, 'val_head': 27, 'val_helmet': 393, 'test': 120, 'test_head': 27, 'test_helmet': 378}
+self-check OK: {'train': 2648, 'semantic': {'helmet': 5029, 'bare_head': 1844, 'soft_hat': 1509}, 'ratios': {'helmet': 60.0, 'bare_head': 22.0, 'soft_hat': 18.0}}
+self-check ok: B /home/pzq/projects/helmet/data/helm_finetune_dataset-20261221/split_datasets_B.yaml
+self-check ok: C /home/pzq/projects/helmet/data/helm-finetune-v7/split_dataset_C.yaml

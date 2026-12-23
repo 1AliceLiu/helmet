@@ -1,0 +1,96 @@
+{
+  "run_id": "20261222-085142-finetune-plan-run-001",
+  "group": "A",
+  "date": "2026-12-22",
+  "timezone": "Asia/Hong_Kong",
+  "model": "runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt",
+  "model_sha256": "7955bb180d420b9200bdcedf3b5cdd8d8a72c3f59948052b2682245aad9e99fe",
+  "eval_params": {
+    "imgsz": 960,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "agnostic_nms": false,
+    "device": "2"
+  },
+  "protocol": "experiments/20261222-085142-finetune-plan-run-001/protocol.md",
+  "protocol_sha256": "a53a73af8720db781576a21de13aa68cab544c970345a0edc2025d9943ea7e6f",
+  "test_lists_manifest": "/home/pzq/projects/helmet/experiments/20261222-085142-finetune-plan-run-001/test_lists/manifest.json",
+  "metrics": {
+    "new_scene_mAP50": 0.68151,
+    "new_scene_mAP50_95": 0.33194,
+    "old_scene_mAP50": 0.97244,
+    "old_scene_mAP50_95": 0.63847,
+    "helmet_recall": 0.95228,
+    "bare_head_recall": 0.90366,
+    "soft_hat_as_helmet_rate": 0.01818,
+    "dark_miss_rate": 0.07407,
+    "field_false_alarm_rate": 0.47853,
+    "field_missed_alarm_rate": null
+  },
+  "details": {
+    "new_scene_per_class": {
+      "head": {
+        "AP50": 0.58064,
+        "AP50_95": 0.31247
+      },
+      "helmet": {
+        "AP50": 0.78238,
+        "AP50_95": 0.35142
+      }
+    },
+    "old_scene_per_class": {
+      "head": {
+        "AP50": 0.95799,
+        "AP50_95": 0.54679
+      },
+      "helmet": {
+        "AP50": 0.98688,
+        "AP50_95": 0.73016
+      }
+    },
+    "helmet_recall_detail": {
+      "matched": 12172,
+      "total": 12782,
+      "recall": 0.95228,
+      "new_test": {
+        "matched": 326,
+        "total": 378,
+        "recall": 0.86243
+      },
+      "v6_non_soft": {
+        "matched": 11846,
+        "total": 12404,
+        "recall": 0.95501
+      }
+    },
+    "soft_hat_detail": {
+      "soft_hat_gt_boxes": 55,
+      "hat_pred_head": 49,
+      "hat_pred_helmet": 1,
+      "hat_miss": 5,
+      "soft_hat_as_helmet_rate": 0.01818,
+      "soft_hat_recall_as_nonhelmet": 0.89091
+    },
+    "dark_detail": {
+      "images": 8,
+      "gt_boxes": 27,
+      "matched": 25,
+      "value": 0.07407
+    },
+    "field_false_alarm_detail": {
+      "frames_flagged": 78,
+      "frames": 163,
+      "field_false_alarm_rate": 0.47853,
+      "persons_flagged": 80,
+      "persons": 171,
+      "field_false_alarm_person_rate": 0.46784
+    },
+    "field_missed_alarm_status": "not_computed"
+  },
+  "results_json": "experiments/20261222-085142-finetune-plan-run-001/eval_A.json",
+  "log": "logs/2026-12-22/20261222-085142-finetune-plan-eval-A-001.log",
+  "status": "locked_baseline_eval_completed",
+  "notes": "A 组基线评估完成；field_missed_alarm_rate 因缺少固定完整现场真值事件集暂记 null，未编造。"
+}

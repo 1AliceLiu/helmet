@@ -1,0 +1,34 @@
+run_id: 20261222-085142-finetune-plan-run-001
+purpose: A 组基线（1107 模型）在固定独立测试集上的统一评估，锁定 A/B/C 评测配置
+date: 2026-12-22
+timezone: Asia/Hong_Kong
+model:
+  name: yolo26s_helm_soft_hat_20261107_1606
+  path: runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt
+protocol: experiments/20261222-085142-finetune-plan-run-001/protocol.md
+test_lists: experiments/20261222-085142-finetune-plan-run-001/test_lists
+test_lists_manifest: experiments/20261222-085142-finetune-plan-run-001/test_lists/manifest.json
+inference:
+  imgsz: 960
+  conf: 0.001
+  iou: 0.7
+  max_det: 300
+  half: false
+  agnostic_nms: false
+  device: "2"
+detection_subset_conf: 0.35
+match_iou: 0.5
+alarm_logic:
+  violation_label: head
+  head_conf: 0.5
+  compliant_label: helmet
+  compliant_conf: 0.5
+  compliant_cover: 0.5
+results:
+  eval_json: experiments/20261222-085142-finetune-plan-run-001/eval_A.json
+  log: logs/2026-12-22/20261222-085142-finetune-plan-eval-A-001.log
+reproduce: >-
+  .venv/bin/python -u utils/eval_finetune_20261222.py
+  --model runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt
+  --out experiments/20261222-085142-finetune-plan-run-001/eval_A.json
+  --device 2

@@ -1,0 +1,164 @@
+run_id: yolo26s_helm_finetune_B_20261222_1027
+experiment_id: 20261222-085142-finetune-plan-run-002
+group: B
+date: '2026-12-22'
+timezone: Asia/Hong_Kong
+purpose: B 组微调：1107 模型 + 新数据 train（954）/ val（119）；独立 test 不在训练/早停使用
+base_model: /home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt
+base_model_sha256: 7955bb180d420b9200bdcedf3b5cdd8d8a72c3f59948052b2682245aad9e99fe
+data_yaml: /home/pzq/projects/helmet/data/helm_finetune_dataset-20261221/split_datasets_B.yaml
+data_yaml_sha256: 7af68c7bba315b6fbc9000c854af1e9d288e18006d1df2e5b0fbc3006bb095ea
+split_manifest_sha256: 798f2dac1981c7792a95eb9992653fd603732902deefb134b48c4f788572f798
+dataset_counts:
+  train_images: 954
+  val_images: 119
+  train_boxes_head: 214
+  train_boxes_helmet: 2973
+  val_boxes_head: 27
+  val_boxes_helmet: 393
+args_yaml: runs/detect/yolo26s_helm_finetune_B_20261222_1027/args.yaml
+args:
+  task: detect
+  mode: train
+  model: /home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt
+  data: /home/pzq/projects/helmet/data/helm_finetune_dataset-20261221/split_datasets_B.yaml
+  epochs: 100
+  time: null
+  patience: 15
+  batch: 32
+  imgsz: 960
+  save: true
+  save_period: -1
+  cache: true
+  device: '2'
+  workers: 4
+  project: /home/pzq/projects/helmet/runs/detect
+  name: yolo26s_helm_finetune_B_20261222_1027
+  exist_ok: false
+  pretrained: true
+  cls_remap: true
+  optimizer: AdamW
+  verbose: true
+  seed: 0
+  deterministic: true
+  single_cls: false
+  rect: false
+  cos_lr: false
+  close_mosaic: 3
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: 10
+  multi_scale: 0.0
+  compile: false
+  channels_last: false
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true
+  split: val
+  save_json: false
+  conf: null
+  iou: 0.7
+  max_det: 300
+  quantize: null
+  dnn: false
+  plots: true
+  end2end: null
+  source: null
+  vid_stride: 1
+  stream_buffer: false
+  visualize: false
+  augment: false
+  agnostic_nms: false
+  classes: null
+  retina_masks: false
+  embed: null
+  show: false
+  save_frames: false
+  save_txt: false
+  save_conf: false
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+  line_width: null
+  format: torchscript
+  keras: false
+  optimize: false
+  dynamic: false
+  simplify: true
+  opset: null
+  workspace: null
+  nms: false
+  lr0: 0.0001
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 1
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  distill_model: null
+  dis: 6.0
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  pose: 12.0
+  kobj: 1.0
+  rle: 1.0
+  angle: 1.0
+  dlog: 1.0
+  dgrad: 0.5
+  dlam: 1.0
+  nbs: 64
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  cfg: null
+  tracker: tracktrack.yaml
+  save_dir: /home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_B_20261222_1027
+device_note: 计划初值 device=[1,2]；执行前核对 GPU1 被占用约 32GB，调整 device=[2]（L20 空闲约 42GB），C
+  组保持一致
+expected_alignment:
+  batch_size: 32
+  nbs: 64
+  grad_accumulate: 2
+  b_train_images: 954
+  b_dataloader_batches_per_epoch: 30
+  b_steady_optimizer_steps_per_epoch: 15
+  b_warmup_epochs: 1
+  configured_epochs_B: 100
+  planned_total_optimizer_steps_at_100_epochs_steady: 1500
+  c_train_images: 2648
+  c_dataloader_batches_per_epoch: 83
+  c_steady_optimizer_steps_per_epoch: 42
+  epochs_C_formula: round(epochs_B * steps_per_epoch_B / steps_per_epoch_C) = round(100
+    * 15 / 42) = 36
+actual:
+  epochs_completed: 25
+  last_epoch: 25
+  early_stopped: true
+  patience: 15
+  best_epoch: 10
+  optimizer_steps_total: 382
+  early_stop_note: B 组实际早停于 25 epoch、382 次优化步；计划步数对齐口径待 C 组执行前按方案记录差异/决定是否补跑
+reproduce: .venv/bin/python -u utils/train_finetune_group.py --group B --epochs 100
+  --name yolo26s_helm_finetune_B_20261222_1027
+log: logs/2026-12-22/20261222-085142-finetune-plan-train-B-001.log
