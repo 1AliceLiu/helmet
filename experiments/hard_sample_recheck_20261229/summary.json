@@ -1,0 +1,210 @@
+{
+  "generated_at": "2026-12-29T09:11:29+0800",
+  "timezone": "Asia/Hong_Kong",
+  "since": "2026-11-20 00:00:00",
+  "data": "/home/pzq/projects/helmet/data/hard-sample",
+  "eval_params": {
+    "imgsz": 960,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "agnostic_nms": false,
+    "device": "2"
+  },
+  "alarm_logic": {
+    "violation_label": "head",
+    "head_conf": 0.5,
+    "compliant_label": "helmet",
+    "compliant_conf": 0.5,
+    "compliant_cover": 0.5
+  },
+  "models": {
+    "A": {
+      "path": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt",
+      "sha256": "7955bb180d420b9200bdcedf3b5cdd8d8a72c3f59948052b2682245aad9e99fe"
+    },
+    "B": {
+      "path": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_B_lr3e5_20261223_0842/weights/best.pt",
+      "sha256": "34baf414c7266617d8e2351dd7ac568ed44b809a20715daa2d955e5388122b0f"
+    },
+    "C": {
+      "path": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900/weights/best.pt",
+      "sha256": "e490f138837bb16ddfd6ea160106c34824908f8955daf56af0977e23988bb653"
+    },
+    "D": {
+      "path": "/home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_D_lr3e5_20261223_1754/weights/best.pt",
+      "sha256": "99a0e6d44d954ec470537d4df41300a3279b44cb9e855f717782faf3d923e0e0"
+    }
+  },
+  "selection": {
+    "frames": 128,
+    "persons": 136,
+    "cameras": 24,
+    "event_time_min": "2026-11-20 09:07:12",
+    "event_time_max": "2026-12-26 16:02:01"
+  },
+  "frame_review": {
+    "A": {
+      "frames": 128,
+      "frames_flagged": 91,
+      "frames_pass": 37,
+      "field_false_alarm_rate": 0.71094,
+      "persons": 136,
+      "persons_flagged": 97,
+      "field_false_alarm_person_rate": 0.71324,
+      "person_status": {
+        "violation": 97,
+        "suppressed_by_helmet": 0,
+        "helmet": 32,
+        "unconfirmed": 7
+      }
+    },
+    "B": {
+      "frames": 128,
+      "frames_flagged": 0,
+      "frames_pass": 128,
+      "field_false_alarm_rate": 0.0,
+      "persons": 136,
+      "persons_flagged": 0,
+      "field_false_alarm_person_rate": 0.0,
+      "person_status": {
+        "violation": 0,
+        "suppressed_by_helmet": 0,
+        "helmet": 60,
+        "unconfirmed": 76
+      }
+    },
+    "C": {
+      "frames": 128,
+      "frames_flagged": 15,
+      "frames_pass": 113,
+      "field_false_alarm_rate": 0.11719,
+      "persons": 136,
+      "persons_flagged": 16,
+      "field_false_alarm_person_rate": 0.11765,
+      "person_status": {
+        "violation": 16,
+        "suppressed_by_helmet": 0,
+        "helmet": 62,
+        "unconfirmed": 58
+      }
+    },
+    "D": {
+      "frames": 128,
+      "frames_flagged": 13,
+      "frames_pass": 115,
+      "field_false_alarm_rate": 0.10156,
+      "persons": 136,
+      "persons_flagged": 14,
+      "field_false_alarm_person_rate": 0.10294,
+      "person_status": {
+        "violation": 14,
+        "suppressed_by_helmet": 0,
+        "helmet": 71,
+        "unconfirmed": 51
+      }
+    }
+  },
+  "legacy_field_false_alarm_eval_check": {
+    "A": {
+      "frames_flagged": 91,
+      "frames": 128,
+      "field_false_alarm_rate": 0.71094,
+      "persons_flagged": 97,
+      "persons": 136,
+      "field_false_alarm_person_rate": 0.71324
+    },
+    "B": {
+      "frames_flagged": 0,
+      "frames": 128,
+      "field_false_alarm_rate": 0.0,
+      "persons_flagged": 0,
+      "persons": 136,
+      "field_false_alarm_person_rate": 0.0
+    },
+    "C": {
+      "frames_flagged": 15,
+      "frames": 128,
+      "field_false_alarm_rate": 0.11719,
+      "persons_flagged": 16,
+      "persons": 136,
+      "field_false_alarm_person_rate": 0.11765
+    },
+    "D": {
+      "frames_flagged": 13,
+      "frames": 128,
+      "field_false_alarm_rate": 0.10156,
+      "persons_flagged": 14,
+      "persons": 136,
+      "field_false_alarm_person_rate": 0.10294
+    }
+  },
+  "consensus": {
+    "all_pass": 37,
+    "all_alarm": 0,
+    "mixed": 91
+  },
+  "flagged_pattern_counts": {
+    "A": 65,
+    "A+C": 13,
+    "A+C+D": 2,
+    "A+D": 11,
+    "NONE": 37
+  },
+  "pairwise_agreement": {
+    "A-B": {
+      "both_alarm": 0,
+      "both_pass": 37,
+      "A_alarm_B_pass": 91,
+      "A_pass_B_alarm": 0,
+      "same_verdict": 37,
+      "agreement_rate": 0.28906
+    },
+    "A-C": {
+      "both_alarm": 15,
+      "both_pass": 37,
+      "A_alarm_C_pass": 76,
+      "A_pass_C_alarm": 0,
+      "same_verdict": 52,
+      "agreement_rate": 0.40625
+    },
+    "A-D": {
+      "both_alarm": 13,
+      "both_pass": 37,
+      "A_alarm_D_pass": 78,
+      "A_pass_D_alarm": 0,
+      "same_verdict": 50,
+      "agreement_rate": 0.39062
+    },
+    "B-C": {
+      "both_alarm": 0,
+      "both_pass": 113,
+      "B_alarm_C_pass": 0,
+      "B_pass_C_alarm": 15,
+      "same_verdict": 113,
+      "agreement_rate": 0.88281
+    },
+    "B-D": {
+      "both_alarm": 0,
+      "both_pass": 115,
+      "B_alarm_D_pass": 0,
+      "B_pass_D_alarm": 13,
+      "same_verdict": 115,
+      "agreement_rate": 0.89844
+    },
+    "C-D": {
+      "both_alarm": 2,
+      "both_pass": 102,
+      "C_alarm_D_pass": 13,
+      "C_pass_D_alarm": 11,
+      "same_verdict": 104,
+      "agreement_rate": 0.8125
+    }
+  },
+  "files": {
+    "selected_manifest": "selected_manifest.csv",
+    "frame_results": "frame_results.csv",
+    "person_results": "person_results.csv"
+  }
+}

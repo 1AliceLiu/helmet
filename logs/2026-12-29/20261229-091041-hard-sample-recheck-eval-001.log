@@ -1,0 +1,125 @@
+[A] loading /home/pzq/projects/helmet/runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt sha256=7955bb180d420b9200bdcedf3b5cdd8d8a72c3f59948052b2682245aad9e99fe
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted 16/128 (2.0s)
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted all 128 in 7.5s
+[A] done: {'ALARM': 91, 'PASS': 37}, persons={'violation': 97, 'suppressed_by_helmet': 0, 'helmet': 32, 'unconfirmed': 7}
+[B] loading /home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_B_lr3e5_20261223_0842/weights/best.pt sha256=34baf414c7266617d8e2351dd7ac568ed44b809a20715daa2d955e5388122b0f
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted 16/128 (0.9s)
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted all 128 in 6.3s
+[B] done: {'ALARM': 0, 'PASS': 128}, persons={'violation': 0, 'suppressed_by_helmet': 0, 'helmet': 60, 'unconfirmed': 76}
+[C] loading /home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_C_lr3e5_20261223_0900/weights/best.pt sha256=e490f138837bb16ddfd6ea160106c34824908f8955daf56af0977e23988bb653
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted 16/128 (1.0s)
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted all 128 in 6.6s
+[C] done: {'ALARM': 15, 'PASS': 113}, persons={'violation': 16, 'suppressed_by_helmet': 0, 'helmet': 62, 'unconfirmed': 58}
+[D] loading /home/pzq/projects/helmet/runs/detect/yolo26s_helm_finetune_D_lr3e5_20261223_1754/weights/best.pt sha256=99a0e6d44d954ec470537d4df41300a3279b44cb9e855f717782faf3d923e0e0
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted 16/128 (0.9s)
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted all 128 in 6.5s
+[D] done: {'ALARM': 13, 'PASS': 115}, persons={'violation': 14, 'suppressed_by_helmet': 0, 'helmet': 71, 'unconfirmed': 51}
+{
+  "A": {
+    "frames": 128,
+    "frames_flagged": 91,
+    "frames_pass": 37,
+    "field_false_alarm_rate": 0.71094,
+    "persons": 136,
+    "persons_flagged": 97,
+    "field_false_alarm_person_rate": 0.71324,
+    "person_status": {
+      "violation": 97,
+      "suppressed_by_helmet": 0,
+      "helmet": 32,
+      "unconfirmed": 7
+    }
+  },
+  "B": {
+    "frames": 128,
+    "frames_flagged": 0,
+    "frames_pass": 128,
+    "field_false_alarm_rate": 0.0,
+    "persons": 136,
+    "persons_flagged": 0,
+    "field_false_alarm_person_rate": 0.0,
+    "person_status": {
+      "violation": 0,
+      "suppressed_by_helmet": 0,
+      "helmet": 60,
+      "unconfirmed": 76
+    }
+  },
+  "C": {
+    "frames": 128,
+    "frames_flagged": 15,
+    "frames_pass": 113,
+    "field_false_alarm_rate": 0.11719,
+    "persons": 136,
+    "persons_flagged": 16,
+    "field_false_alarm_person_rate": 0.11765,
+    "person_status": {
+      "violation": 16,
+      "suppressed_by_helmet": 0,
+      "helmet": 62,
+      "unconfirmed": 58
+    }
+  },
+  "D": {
+    "frames": 128,
+    "frames_flagged": 13,
+    "frames_pass": 115,
+    "field_false_alarm_rate": 0.10156,
+    "persons": 136,
+    "persons_flagged": 14,
+    "field_false_alarm_person_rate": 0.10294,
+    "person_status": {
+      "violation": 14,
+      "suppressed_by_helmet": 0,
+      "helmet": 71,
+      "unconfirmed": 51
+    }
+  }
+}
+{
+  "consensus": {
+    "all_pass": 37,
+    "all_alarm": 0,
+    "mixed": 91
+  },
+  "flagged_pattern_counts": {
+    "A": 65,
+    "A+C": 13,
+    "A+C+D": 2,
+    "A+D": 11,
+    "NONE": 37
+  }
+}
+saved: /home/pzq/projects/helmet/experiments/hard_sample_recheck_20261229

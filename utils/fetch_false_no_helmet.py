@@ -52,7 +52,13 @@ def http_get(url: str, timeout: int = 60, insecure: bool = False) -> bytes:
     raise RuntimeError(f"GET failed: {url}: {last}") from last
 
 
-def fetch_alarms(base: str, limit: int | None, insecure: bool) -> list[dict]:
+def fetch_alarms(
+    base: str,
+    limit: int | None,
+    insecure: bool,
+    start_time: str | None = None,
+    end_time: str | None = None,
+) -> list[dict]:
     rows: list[dict] = []
     page = 1
     while True:
@@ -65,13 +71,18 @@ def fetch_alarms(base: str, limit: int | None, insecure: bool) -> list[dict]:
             }
         )
         data = json.loads(http_get(f"{base}/list?{qs}", insecure=insecure))
-        res = data.get("res", {})
+        res = data.get("data") or data.get("res") or {}
         batch = res.get("list", [])
         total = int(res.get("total", 0))
         rows.extend(batch)
         if not batch or len(rows) >= total:
             break
         page += 1
+    if start_time:
+        rows = [row for row in rows if row.get("eventTime", "") >= start_time]
+    if end_time:
+        rows = [row for row in rows if row.get("eventTime", "") <= end_time]
+    rows.sort(key=lambda row: row.get("eventTime", ""))
     return rows[:limit] if limit else rows
 
 
@@ -88,7 +99,8 @@ def clean_frame(img: np.ndarray, bboxes: list[list[int]]) -> np.ndarray:
     h, w = img.shape[:2]
     red = cv2.inRange(img, np.array((0, 0, 150)), np.array((90, 90, 255)))
     band = np.zeros((h, w), np.uint8)
-    t = 12
+    # Keep the search band tight so red scene objects near the box survive.
+    t = max(3, round(min(w, h) * 0.004))
     for bx1, by1, bx2, by2 in bboxes:
         x1, y1, x2, y2 = [int(v) for v in (bx1, by1, bx2, by2)]
         cv2.rectangle(band, (max(0, x1 - t), max(0, y1 - t)),
@@ -100,7 +112,8 @@ def clean_frame(img: np.ndarray, bboxes: list[list[int]]) -> np.ndarray:
         cv2.rectangle(band, (max(0, x2 - t), max(0, y1 - t)),
                       (min(w - 1, x2 + t), min(h - 1, y2 + t)), 255, -1)
         lx1, ly1, lx2, ly2 = label_rect(x1, y1, x2, y2, w, h)
-        cv2.rectangle(band, (lx1, ly1), (lx2, ly2), 255, -1)
+        cv2.rectangle(band, (max(0, lx1 - 2), max(0, ly1 - 2)),
+                      (min(w - 1, lx2 + 2), min(h - 1, ly2 + 2)), 255, -1)
     mask = cv2.bitwise_and(red, band)
     mask = cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=1)
     return cv2.inpaint(img, mask, 3, cv2.INPAINT_TELEA)
@@ -129,6 +142,8 @@ def main() -> None:
     ap.add_argument("--base-url", default=DEFAULT_BASE)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--limit", type=int, default=0, help="0 = all marked false alarms")
+    ap.add_argument("--start-time", default=None, help="Keep alarms with eventTime >= this value")
+    ap.add_argument("--end-time", default=None, help="Keep alarms with eventTime <= this value")
     ap.add_argument("--insecure", action="store_true", help="skip TLS verification (https only)")
     args = ap.parse_args()
 
@@ -138,7 +153,10 @@ def main() -> None:
     raw_dir.mkdir(parents=True, exist_ok=True)
     clean_dir.mkdir(parents=True, exist_ok=True)
 
-    alarms = fetch_alarms(args.base_url, args.limit or None, args.insecure)
+    alarms = fetch_alarms(
+        args.base_url, args.limit or None, args.insecure,
+        start_time=args.start_time, end_time=args.end_time,
+    )
     print(f"marked no_helmet false alarms: {len(alarms)}")
 
     rows: list[dict] = []

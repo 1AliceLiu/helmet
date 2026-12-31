@@ -1,6 +1,6 @@
 # helmet/data 数据集说明
 
-> 扫描日期：2026-11-18；`helm_finetune_dataset-20261221` 于 2026-12-21 解压并按其随包 `README.md` 补充，2026-12-22 完成清洗与 80/10/10 分组划分（见 4.9）。本文统计的是**当前磁盘实际文件**：符号链接按目标文件读取，YOLO 框从 `labels/**/*.txt` 解析，`soft_hat` 从 labelme JSON 的 `shapes` 统计。
+> 扫描日期：2026-11-18；`helm_finetune_dataset-20261221` 于 2026-12-21 解压并按其随包 `README.md` 补充，2026-12-22 完成清洗与 80/10/10 分组划分（见 4.9）；2026-12-28 完成 `hard-sample` 两批合并（见 4.8）。本文统计的是**当前磁盘实际文件**：符号链接按目标文件读取，YOLO 框从 `labels/**/*.txt` 解析，`soft_hat` 从 labelme JSON 的 `shapes` 统计。
 >
 > `build_report.json` 是构建时的快照，部分目录后续有清理/改动，可能和当前磁盘不一致；以本文的“当前实际”为准。
 
@@ -35,7 +35,7 @@
 
 > 表中的 `val`/`test` 是 YAML 实际使用的 split；`helm` 的 test 目录存在，但 `helm.yaml` 没有列 test。v2/v4/v6 都没有 test split，只有 train/val；`helm_finetune_dataset-20261221` 和 `helm-finetune-v7` 的 YAML 均列出 train/val/test。
 >
-> 另有 `hard-sample/`：从平台拉取的、人工标记为误报的 `no_helmet` 图片（2026-11-18，163 条），不是训练 split；详见 4.8。
+> 另有 `hard-sample/`：从平台拉取的、人工标记为误报的 `no_helmet` 图片（2026-12-28 合并后 **297 条**，2026-11-05 ~ 2026-12-26），不是训练 split；详见 4.8。
 
 ## 2. 类别、标签格式与目录约定
 
@@ -205,20 +205,24 @@ v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`so
 ### 4.8 `hard-sample`：平台标记的 no_helmet 误报
 
 - 来源：VideoInspector 平台告警页（`https://iot.mediumvis.com:8090/protal/ai-alarm/view`）中人工标记为**误报**的 `no_helmet` 告警。脚本通过同一平台 API 拉取：`alarmType=no_helmet&falseAlarm=1`。
-- 数量：**163 条**，163 个唯一 `framePath`；23 路摄像头；时间范围 **2026-11-05 17:25:24 ~ 2026-11-18 16:53:37**；全部为 1920×1080。
+- **2026-12-28 合并记录**：将新采集目录 `data/hard-sample-20261119/`（2026-11-19 ~ 2026-12-26，134 条）合并进 `data/hard-sample/`，合并后共 **297 条**；原 163 条文件和 `20261119` 的 134 条均保留，源目录已移除，合并前旧 `manifest.csv`/`alarms.json` 备份在 `/tmp/opencode/hard-sample-premerge-20261228/`。
+- 数量：**297 条**，297 个唯一 `id`/`framePath`；36 路摄像头；时间范围 **2026-11-05 17:25:24 ~ 2026-12-26 16:02:01**（原 163 条 + 新增 134 条）；全部为 1920×1080。
 - 目录结构：
-  - `raw/`：163 张平台原始证据图，保留红框和红色 `no_helmet` 标签；
-  - `images/`：163 张去掉红色 OSD 的整帧图，不画绿框；
-  - `manifest.csv`：每条告警一行，含 `id/cameraId/eventTime/topConfidence/framePath/falseAlarmTime/falseAlarmRemark/bboxes/detectionsJson/raw_file/clean_file/clean_status`；
-  - `alarms.json`：平台 API 原始记录；
+  - `raw/`：297 张平台原始证据图，保留红框和红色 `no_helmet` 标签；
+  - `images/`：297 张去掉红色 OSD 的整帧图，不画绿框；
+  - `manifest.csv`：297 行，按 `eventTime,id` 排序，含 `id/cameraId/eventTime/topConfidence/framePath/falseAlarmTime/falseAlarmRemark/bboxes/detectionsJson/raw_file/clean_file/clean_status`；
+  - `alarms.json`：平台 API 原始记录（297 条）；
   - `failures.json`：下载失败列表（当前为空）。
-- 统计：155 条单人框，8 条双人框；`topConfidence`（no_helmet 置信度）0.502~0.860，中位 0.651。
+- 统计：281 条单人框，16 条双人框；`topConfidence`（no_helmet 置信度）0.502~0.877，中位 0.670；297 条 `clean_status=ok`。
+- 清理方式：只对 person bbox 边缘窄带（2026-12-28 新增 134 条使用约 4px 窄带 + 标签区域）内的红色像素做 mask，3×3 膨胀后 Telea inpaint；新增批平均修复像素约占全图 1.15%、最大 3.2%，不强改整块背景。旧 163 条保留原有清理结果。
+- 用途：**未用于训练**；用于误报分析/困难负样本筛选。原有 163 条被 A/B/C 最终评估固定清单 `experiments/final_eval_20261223/test_lists/field_false_alarm.csv` 引用，本次新增的 134 条**不在该固定评估集中**；`images/` 没有 YOLO 标签，不能直接当训练集。
 - 注意：
   - 这些是**平台人工标记的误报**，不是逐张重新核验的 GT；
   - `images/` 的 OSD 擦除是启发式（只擦红色框/标签附近红像素），训练前仍需人工确认；
   - 没有 YOLO 标签；`bboxes` 只是平台 person 框，不能直接当训练标签；
   - 外部 portal 可能需要登录/网络访问；默认脚本使用内部 API，可用 `--base-url` 覆盖。
-- 复现：`.venv/bin/python utils/fetch_false_no_helmet.py`。如果走外部 portal：
+- 复现：`.venv/bin/python utils/fetch_false_no_helmet.py`；
+  新批（2026-11-19 起）：`.venv/bin/python utils/fetch_false_no_helmet.py --start-time '2026-11-19 00:00:00' --out data/hard-sample-20261119`。如果走外部 portal：
   `.venv/bin/python utils/fetch_false_no_helmet.py --base-url https://iot.mediumvis.com:8090/protal/ai-alarm --insecure`（可能需要登录/网络可达）。
 
 ### 4.9 `helm_finetune_dataset-20261221`：三批合并检测集（2026-12-22 已清洗与分组划分）
@@ -368,5 +372,5 @@ v6 同时使用 `helm-data-aug`（helmet 回放）、`helm`（bare head）、`so
 - 标签：读取 `labels/<split>/*.txt`，按第一列类别计数；所有标签为 5 列 YOLO 格式。
 - 符号链接：按目标文件读取并统计；`helm-finetune-v6/images/val`、`labels/val` 等目录链接已跟随。
 - `soft_hat`：按同名 labelme JSON 的 `shapes[].label` 统计，不读取不存在的 YOLO `labels/`。
-- `hard-sample`：按平台 `alarmType=no_helmet&falseAlarm=1` 拉取；163 条，`raw/` 和 `images/` 各 163 张；统计来自 `manifest.csv`。
+- `hard-sample`：按平台 `alarmType=no_helmet&falseAlarm=1` 拉取；2026-12-28 合并后 297 条（163 原有 + 134 新采集），`raw/` 和 `images/` 各 297 张；统计来自 `manifest.csv`。
 - 尺寸：用 OpenCV 读取图片宽高；表中只给范围/中位数，不是训练时的 letterbox 尺寸。

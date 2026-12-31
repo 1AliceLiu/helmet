@@ -3,10 +3,11 @@
 Base: runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/best.pt
 B data: data/helm_finetune_dataset-20261221/B/data.yaml
 C data: data/helm_finetune_dataset-20261221/C/data.yaml
+D data: data/helm_finetune_dataset-20261221/D/data.yaml
 
 Usage:
   .venv/bin/python utils/train_finetune_group.py --group B --epochs 100
-  .venv/bin/python utils/train_finetune_group.py --self-check --group B
+  .venv/bin/python utils/train_finetune_group.py --self-check --group D
 """
 from __future__ import annotations
 
@@ -26,13 +27,14 @@ BASE_MODEL = ROOT / "runs/detect/yolo26s_helm_soft_hat_20261107_1606/weights/bes
 DATA = {
     "B": ROOT / "data/helm_finetune_dataset-20261221/B/data.yaml",
     "C": ROOT / "data/helm_finetune_dataset-20261221/C/data.yaml",
+    "D": ROOT / "data/helm_finetune_dataset-20261221/D/data.yaml",
 }
 DEVICE = [2]  # GPU 2 checked available; keep B/C identical per plan
 
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group", choices=["B", "C"], required=True)
+    ap.add_argument("--group", choices=["B", "C", "D"], required=True)
     ap.add_argument("--epochs", type=int, default=100)
     ap.add_argument("--lr0", type=float, default=0.0001)
     ap.add_argument("--lrf", type=float, default=0.01)

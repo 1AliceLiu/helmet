@@ -1,0 +1,16 @@
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted 16/163 (2.0s)
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+  predicted all 163 in 9.7s
+old163_A {'frames_flagged': 78, 'frames': 163, 'field_false_alarm_rate': 0.47853, 'persons_flagged': 80, 'persons': 171, 'field_false_alarm_person_rate': 0.46784}
+expected {'frames_flagged': 78, 'frames': 163, 'field_false_alarm_rate': 0.47853, 'persons_flagged': 80, 'persons': 171, 'field_false_alarm_person_rate': 0.46784}
+MATCH
